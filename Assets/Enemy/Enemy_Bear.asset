@@ -14,14 +14,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
   enemyName: Bear
   prefab: {fileID: 8692614804389039687, guid: a44b40cb3c9b290d9ada9adf0c50173a, type: 3}
-  maxHealth: 5
-  moveSpeed: 0.5
+  maxHealth: 15
+  moveSpeed: 2
   contactDamage: 15
   damageCooldown: 0.8
   scoreValue: 10
   xpOrbPrefab: {fileID: 8053027225127122287, guid: 12358b8995dd7c02aa240ec7fa68b15a, type: 3}
   xpAmount: 1
-  xpDropChance: 0.649
+  xpDropChance: 1
   coinPrefab: {fileID: 7190774421511888765, guid: 8ab23dba3fde79d22a7fcc3bb6d3775f, type: 3}
   coinAmount: 1
   coinDropChance: 0.25

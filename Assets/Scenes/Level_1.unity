@@ -1026,7 +1026,7 @@ Camera:
   far clip plane: 1000
   field of view: 34
   orthographic: 1
-  orthographic size: 16.875
+  orthographic size: 19.59375
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -1054,8 +1054,7 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
-  m_Children:
-  - {fileID: 1737917563}
+  m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &519420033
@@ -3563,7 +3562,7 @@ RectTransform:
   - {fileID: 1129328738}
   - {fileID: 1901448457}
   - {fileID: 208788305}
-  m_Father: {fileID: 519420032}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
@@ -4535,3 +4534,4 @@ SceneRoots:
   - {fileID: 681993554}
   - {fileID: 214438042}
   - {fileID: 2042213039}
+  - {fileID: 1737917563}
