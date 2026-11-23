@@ -25,7 +25,7 @@ MonoBehaviour:
   coinPrefab: {fileID: 7190774421511888765, guid: 8ab23dba3fde79d22a7fcc3bb6d3775f, type: 3}
   coinAmount: 1
   coinDropChance: 0.661
-  unlockMinute: 10
+  unlockMinute: 0
   lastMinute: -1
   spawnWeight: 1
   scalesWithDifficulty: 1

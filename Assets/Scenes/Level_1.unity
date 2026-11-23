@@ -4338,6 +4338,22 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 3
       objectReference: {fileID: 0}
+    - target: {fileID: 7949345738224124215, guid: 15e665329a11609879854cc7a4ee137c, type: 3}
+      propertyPath: reach
+      value: 1.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 7949345738224124215, guid: 15e665329a11609879854cc7a4ee137c, type: 3}
+      propertyPath: cooldown
+      value: 0.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 7949345738224124215, guid: 15e665329a11609879854cc7a4ee137c, type: 3}
+      propertyPath: hitRadius
+      value: 0.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 7949345738224124215, guid: 15e665329a11609879854cc7a4ee137c, type: 3}
+      propertyPath: slashVfxPrefab
+      value: 
+      objectReference: {fileID: 6523249975636972473, guid: 3bfe9bac0b3a11918a7a50a16e5dea23, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
