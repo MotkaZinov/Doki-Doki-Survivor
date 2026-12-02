@@ -5,22 +5,22 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
-/// <summary>Una mejora con niveles, estilo Vampire Survivors.</summary>
+/// <summary>Una mejora global con niveles, estilo Vampire Survivors.</summary>
 public class UpgradeOption
 {
     public string title;
     public int maxLevel = 5;
-    public bool showLevel = true;                       // false para mejoras repetibles (curacion)
-    public Func<int, string> describe;                  // texto segun el nivel que se va a obtener
-    public Action<PlayerController, PlayerAttack> apply;
-    public Func<PlayerController, PlayerAttack, bool> isAvailable;
+    public bool showLevel = true;
+    public Func<int, string> describe;
+    public Action<PlayerController, PlayerStats> apply;
+    public Func<PlayerController, PlayerStats, bool> isAvailable;
 
     public int CurrentLevel { get; set; }
     public bool IsMaxed => CurrentLevel >= maxLevel;
 }
 
 /// <summary>
-/// Pantalla de mejoras al subir de nivel: ofrece hasta 3 opciones al azar.
+/// Panel de mejoras GLOBALES (gratis), 3 opciones al azar. Se abre despues de la tienda.
 /// Poner en un objeto SIEMPRE ACTIVO (el Canvas); 'panel' es un hijo desactivado.
 /// Para agregar mejoras: añade una entrada en BuildPool().
 /// </summary>
@@ -30,6 +30,9 @@ public class LevelUpUI : MonoBehaviour
     [SerializeField] Button[] optionButtons;   // 3 botones
     [SerializeField] TMP_Text[] optionLabels;  // 1 texto por boton, mismo orden
 
+    [Tooltip("Si es true se abre solo al subir de nivel. ShopUI lo apaga porque lo abre despues de la tienda.")]
+    public bool OpenOnLevelUp = true;
+
     readonly List<UpgradeOption> pool = new List<UpgradeOption>();
 
     void Awake()
@@ -38,11 +41,16 @@ public class LevelUpUI : MonoBehaviour
         panel.SetActive(false);
     }
 
-    void Start() => GameManager.Instance.OnLevelUp += Show;
+    void Start() => GameManager.Instance.OnLevelUp += HandleLevelUp;
 
     void OnDestroy()
     {
-        if (GameManager.Instance != null) GameManager.Instance.OnLevelUp -= Show;
+        if (GameManager.Instance != null) GameManager.Instance.OnLevelUp -= HandleLevelUp;
+    }
+
+    void HandleLevelUp(int level)
+    {
+        if (OpenOnLevelUp) Open();
     }
 
 #if UNITY_EDITOR
@@ -57,88 +65,70 @@ public class LevelUpUI : MonoBehaviour
 #endif
 
     // ------------------------------------------------------------
-    //  LISTA DE MEJORAS  (aqui agregas/editas)
+    //  MEJORAS GLOBALES (aqui agregas/editas)
     // ------------------------------------------------------------
     void BuildPool()
     {
         pool.Add(new UpgradeOption
         {
-            title = "Garras afiladas", maxLevel = 6,
-            describe = lv => "+25% de dano",
-            apply = (p, a) => a.damage *= 1.25f
-        });
-
-        pool.Add(new UpgradeOption
-        {
-            title = "Patitas veloces", maxLevel = 5,
-            describe = lv => "Ataca 12% mas rapido",
-            apply = (p, a) => a.cooldown = Mathf.Max(0.2f, a.cooldown * 0.88f)
-        });
-
-        pool.Add(new UpgradeOption
-        {
-            title = "Golpe multiple", maxLevel = 7,
-            describe = lv => $"Ataca en {lv + 1} direcciones",
-            apply = (p, a) => a.directions = Mathf.Min(8, a.directions + 1),
-            isAvailable = (p, a) => a.directions < 8
-        });
-
-        pool.Add(new UpgradeOption
-        {
-            title = "Doble zarpazo", maxLevel = 3,
-            describe = lv => $"{lv + 1} golpes por ataque",
-            apply = (p, a) => a.attacksPerCycle += 1
-        });
-
-        pool.Add(new UpgradeOption
-        {
-            title = "Zarpazo amplio", maxLevel = 4,
-            describe = lv => "+15% de area de golpe",
-            apply = (p, a) => a.hitRadius *= 1.15f
-        });
-
-        pool.Add(new UpgradeOption
-        {
             title = "Pelaje grueso", maxLevel = 5,
             describe = lv => "+20 de vida maxima",
-            apply = (p, a) => p.IncreaseMaxHealth(20f)
+            apply = (p, s) => p.IncreaseMaxHealth(20f)
+        });
+
+        pool.Add(new UpgradeOption
+        {
+            title = "Zanahoria curativa", maxLevel = int.MaxValue, showLevel = false,
+            describe = lv => "Recupera 30 de vida",
+            apply = (p, s) => p.Heal(30f),
+            isAvailable = (p, s) => p.CurrentHealth < p.maxHealth
+        });
+
+        pool.Add(new UpgradeOption
+        {
+            title = "Garras de acero", maxLevel = 8,
+            describe = lv => "+15% de dano en TODAS las armas",
+            apply = (p, s) => s.damageMultiplier *= 1.15f
+        });
+
+        pool.Add(new UpgradeOption
+        {
+            title = "Mirada de aguila", maxLevel = 5,
+            describe = lv => "+12% de rango en TODAS las armas",
+            apply = (p, s) => s.rangeMultiplier *= 1.12f
+        });
+
+        pool.Add(new UpgradeOption
+        {
+            title = "Ritmo veloz", maxLevel = 5,
+            describe = lv => "Todas las armas atacan 8% mas rapido",
+            apply = (p, s) => s.cooldownMultiplier *= 0.92f
         });
 
         pool.Add(new UpgradeOption
         {
             title = "Saltos agiles", maxLevel = 5,
-            describe = lv => "+10% de velocidad",
-            apply = (p, a) => p.moveSpeed *= 1.1f
-        });
-
-        // Siempre disponible: asi nunca se quedan los botones vacios.
-        pool.Add(new UpgradeOption
-        {
-            title = "Zanahoria curativa", maxLevel = int.MaxValue, showLevel = false,
-            describe = lv => "Recupera 30 de vida",
-            apply = (p, a) => p.Heal(30f),
-            isAvailable = (p, a) => p.CurrentHealth < p.maxHealth
+            describe = lv => "+10% de velocidad de movimiento",
+            apply = (p, s) => p.moveSpeed *= 1.1f
         });
     }
 
     // ------------------------------------------------------------
     //  PANEL
     // ------------------------------------------------------------
-    void Show(int level)
+    public void Open()
     {
         var player = GameManager.Instance.Player;
-        var attack = player.GetComponent<PlayerAttack>();
+        var stats = player.GetComponent<PlayerStats>();
 
-        var available = pool.FindAll(o => !o.IsMaxed && (o.isAvailable == null || o.isAvailable(player, attack)));
+        var available = pool.FindAll(o => !o.IsMaxed && (o.isAvailable == null || o.isAvailable(player, stats)));
 
-        // Mezclar (Fisher-Yates)
-        for (int i = available.Count - 1; i > 0; i--)
+        for (int i = available.Count - 1; i > 0; i--) // mezclar
         {
             int j = UnityEngine.Random.Range(0, i + 1);
             (available[i], available[j]) = (available[j], available[i]);
         }
 
-        // Si no hay nada que ofrecer, seguimos jugando
         if (available.Count == 0) { GameManager.Instance.ResumeAfterLevelUp(); return; }
 
         for (int i = 0; i < optionButtons.Length; i++)
@@ -154,14 +144,14 @@ public class LevelUpUI : MonoBehaviour
 
             optionLabels[i].text = $"{opt.title}{levelTag}\n<size=60%>{opt.describe(opt.CurrentLevel)}</size>";
             optionButtons[i].onClick.RemoveAllListeners();
-            optionButtons[i].onClick.AddListener(() => Choose(opt, player, attack));
+            optionButtons[i].onClick.AddListener(() => Choose(opt, player, stats));
         }
         panel.SetActive(true);
     }
 
-    void Choose(UpgradeOption opt, PlayerController player, PlayerAttack attack)
+    void Choose(UpgradeOption opt, PlayerController player, PlayerStats stats)
     {
-        opt.apply(player, attack);
+        opt.apply(player, stats);
         opt.CurrentLevel++;
         panel.SetActive(false);
         GameManager.Instance.ResumeAfterLevelUp();

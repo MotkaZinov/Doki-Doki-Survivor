@@ -8,7 +8,7 @@ public enum GameState { Playing, Paused, LevelUp, Finished, GameOver }
 public class RunStats
 {
     public int score;          // puntuacion (ranking)
-    public int coins;          // monedas (tienda de mejoras permanentes)
+    public int coins;          // runas RECOLECTADAS en total (lo que se guarda en la nube)
     public int enemiesKilled;
     public int level = 1;      // nivel alcanzado dentro de la run (por XP)
     public int runNumber = 1;
@@ -25,7 +25,6 @@ public class RunStats
         public int run;
     }
 
-    /// <summary>JSON listo para el POST a la API (ajusta los campos a tu backend).</summary>
     public string ToCloudJson(string alias)
     {
         return JsonUtility.ToJson(new CloudPayload
@@ -36,7 +35,11 @@ public class RunStats
     }
 }
 
-
+/// <summary>
+/// Controla estado, timer de la run, puntuacion, runas y XP/nivel.
+/// - Stats.coins = runas recolectadas en total (se envia a la nube).
+/// - CoinBalance = runas disponibles para gastar en la tienda.
+/// </summary>
 public class GameManager : MonoBehaviour
 {
     public static GameManager Instance { get; private set; }
@@ -61,11 +64,12 @@ public class GameManager : MonoBehaviour
     public float ElapsedMinutes => Elapsed / 60f;
     public int Xp { get; private set; }
     public int XpToNext { get; private set; }
+    public int CoinBalance { get; private set; }
 
     public event Action<int, int> OnXpChanged;   // (xp, necesaria)
-    public event Action<int> OnCoinsChanged;
+    public event Action<int> OnCoinsChanged;     // saldo disponible
     public event Action<int> OnScoreChanged;
-    public event Action<int> OnLevelUp;          // aqui abres la pantalla de habilidades
+    public event Action<int> OnLevelUp;          // abre la tienda y luego el panel de mejoras
     public event Action<RunStats> OnRunFinished;
     public event Action<RunStats> OnGameOver;
 
@@ -100,7 +104,17 @@ public class GameManager : MonoBehaviour
     public void AddCoins(int amount)
     {
         Stats.coins += amount;
-        OnCoinsChanged?.Invoke(Stats.coins);
+        CoinBalance += amount;
+        OnCoinsChanged?.Invoke(CoinBalance);
+    }
+
+    /// <summary>Gasta runas del saldo. Devuelve false si no alcanza.</summary>
+    public bool TrySpendCoins(int amount)
+    {
+        if (amount < 0 || CoinBalance < amount) return false;
+        CoinBalance -= amount;
+        OnCoinsChanged?.Invoke(CoinBalance);
+        return true;
     }
 
     public void AddXp(int amount)
@@ -124,7 +138,7 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    /// <summary>Llamalo cuando el jugador elija su habilidad.</summary>
+    /// <summary>Se llama cuando el jugador termina con la tienda y el panel de mejoras.</summary>
     public void ResumeAfterLevelUp()
     {
         if (State != GameState.LevelUp) return;

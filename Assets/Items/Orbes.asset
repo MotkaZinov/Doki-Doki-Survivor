@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 246cb4cad3e0053fc8fee25f0cd22318, type: 3}
+  m_Name: Orbes
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponData
+  weaponName: Orbes
+  description: Ataque magico a distancia
+  icon: {fileID: 0}
+  kind: 2
+  tint: {r: 0, g: 0.24662578, b: 1, a: 1}
+  visualPrefab: {fileID: 0}
+  damage: 3
+  cooldown: 1
+  range: 9
+  count: 2
+  speed: 180
+  hitRadius: 0.3
+  pierce: 24
+  price: 24
+  upgradeBaseCost: 8
+  damageStep: 0.25
+  speedStep: 0.12
+  rangeStep: 0.15
+  maxDamageLevel: 5
+  maxSpeedLevel: 5
+  maxRangeLevel: 4
+  maxCountLevel: 7

@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 246cb4cad3e0053fc8fee25f0cd22318, type: 3}
+  m_Name: Baston
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponData
+  weaponName: Baton
+  description: Ataque Cuerpo A cuerpo de corto alcance
+  icon: {fileID: 0}
+  kind: 0
+  tint: {r: 0.8978369, g: 0.034505136, b: 0.034505136, a: 1}
+  visualPrefab: {fileID: 8065798059950379224, guid: 9ec3ac5585fb7dfa596576929a8204cb, type: 3}
+  damage: 5
+  cooldown: 0.9
+  range: 0.7
+  count: 1
+  speed: 8
+  hitRadius: 10
+  pierce: 1
+  price: 0
+  upgradeBaseCost: 8
+  damageStep: 1.2
+  speedStep: 0.12
+  rangeStep: 0.15
+  maxDamageLevel: 5
+  maxSpeedLevel: 5
+  maxRangeLevel: 4
+  maxCountLevel: 3
