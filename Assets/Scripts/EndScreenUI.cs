@@ -14,6 +14,7 @@ public class EndScreenUI : MonoBehaviour
     [SerializeField] TMP_Text titleText;
     [SerializeField] TMP_Text statsText;
     [SerializeField] Button restartButton;
+    [SerializeField] Button menuButton;    
     [Tooltip("Opcional: texto pequeno que dice 'Guardando...' / 'Guardado' / error")]
     [SerializeField] TMP_Text saveStatusText;
 
@@ -48,6 +49,7 @@ public class EndScreenUI : MonoBehaviour
         }
 
         restartButton.interactable = false;
+        if (menuButton != null) menuButton.interactable = false;        
         SetStatus("Guardando puntuacion...");
 
         ApiResponse result = null;
@@ -57,6 +59,7 @@ public class EndScreenUI : MonoBehaviour
             ? "Puntuacion guardada."
             : "No se pudo guardar: " + (result != null ? result.error : "error desconocido"));
         restartButton.interactable = true;
+        if (menuButton != null) menuButton.interactable = true;        
     }
 
     void SetStatus(string text)
