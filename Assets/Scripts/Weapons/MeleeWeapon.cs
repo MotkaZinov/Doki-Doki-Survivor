@@ -41,7 +41,8 @@ public class MeleeWeapon : WeaponBase
 
             if (Data.visualPrefab != null)
             {
-                var vfx = Instantiate(Data.visualPrefab, center, Quaternion.Euler(0, 0, angle));
+                var vfx = Instantiate(Data.visualPrefab, SortingUtil.AtPlayerZ(center), Quaternion.Euler(0, 0, angle));
+                SortingUtil.Apply(vfx, 1);
                 Destroy(vfx, 0.2f);
             }
             else

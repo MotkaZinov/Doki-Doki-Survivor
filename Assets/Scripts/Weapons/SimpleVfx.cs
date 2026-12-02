@@ -10,11 +10,12 @@ public class SimpleVfx : MonoBehaviour
     public static SimpleVfx Spawn(Vector2 pos, float startScale, float endScale, Color color, float life, int sortingOrder = 10)
     {
         var go = new GameObject("Vfx");
-        go.transform.position = pos;
+        go.transform.position = SortingUtil.AtPlayerZ(pos);
         var vfx = go.AddComponent<SimpleVfx>();
         vfx.sr = go.AddComponent<SpriteRenderer>();
         vfx.sr.sprite = RuntimeSprites.Circle;
         vfx.sr.sortingOrder = sortingOrder;
+        SortingUtil.Apply(go, 1);
         vfx.color = color;
         vfx.life = Mathf.Max(0.05f, life);
         vfx.startScale = startScale;

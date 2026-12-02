@@ -24,7 +24,7 @@ public class OrbitWeapon : WeaponBase
         {
             float a = (angle + 360f / orbs.Count * i) * Mathf.Deg2Rad;
             Vector2 pos = center + new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * Range;
-            orbs[i].position = pos;
+            orbs[i].position = SortingUtil.AtPlayerZ(pos);
 
             WeaponUtil.OverlapEnemies(pos, Data.hitRadius, inv.EnemyLayer, tmp);
             for (int h = 0; h < tmp.Count; h++)
@@ -55,6 +55,7 @@ public class OrbitWeapon : WeaponBase
                 sr.sortingOrder = 10;
                 go.transform.localScale = Vector3.one * Data.hitRadius * 2f;
             }
+            SortingUtil.Apply(go, 1);
             orbs.Add(go.transform);
         }
     }

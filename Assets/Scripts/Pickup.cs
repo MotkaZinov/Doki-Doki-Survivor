@@ -1,7 +1,11 @@
 using UnityEngine;
 
 public enum PickupType { Xp, Coin }
-//Recoger Objetos Y monedas y orbes y mierdas
+
+/// <summary>
+/// Orbe de experiencia o moneda. Se atrae hacia el jugador al acercarse.
+/// No necesita collider.
+/// </summary>
 public class Pickup : MonoBehaviour
 {
     public PickupType type = PickupType.Xp;
@@ -9,6 +13,14 @@ public class Pickup : MonoBehaviour
     [SerializeField] float magnetRadius = 2.5f;
     [SerializeField] float magnetSpeed = 9f;
     [SerializeField] float collectDistance = 0.25f;
+    [Tooltip("Orden de dibujado respecto al jugador (0 = igual, -1 = justo debajo)")]
+    [SerializeField] int sortingOffset = 0;
+
+    void Start()
+    {
+        SortingUtil.Apply(gameObject, sortingOffset);
+        SortingUtil.MatchDepth(transform);
+    }
 
     void Update()
     {
@@ -20,7 +32,8 @@ public class Pickup : MonoBehaviour
 
         if (dist <= collectDistance) { Collect(); return; }
         if (dist <= magnetRadius)
-            transform.position = Vector2.MoveTowards(transform.position, p.position, magnetSpeed * Time.deltaTime);
+            transform.position = Vector3.MoveTowards(transform.position,
+                new Vector3(p.position.x, p.position.y, transform.position.z), magnetSpeed * Time.deltaTime);
     }
 
     void Collect()

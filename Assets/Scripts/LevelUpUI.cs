@@ -3,14 +3,28 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Serialization;
 using UnityEngine.UI;
 
-/// <summary>Una mejora global con niveles, estilo Vampire Survivors.</summary>
+/// <summary>Una oferta del menu (arma nueva, mejora de arma o mejora del personaje).</summary>
+public class MenuOffer
+{
+    public string title;
+    public string description;
+    public Sprite icon;
+    public int cost;
+    public bool purchased;
+    public Action apply;
+    public Func<bool> canBuy;
+}
+
+/// <summary>Una mejora del personaje con niveles.</summary>
 public class UpgradeOption
 {
     public string title;
     public int maxLevel = 5;
     public bool showLevel = true;
+    public float costFactor = 1f;                       // multiplica el costo base
     public Func<int, string> describe;
     public Action<PlayerController, PlayerStats> apply;
     public Func<PlayerController, PlayerStats, bool> isAvailable;
@@ -20,20 +34,35 @@ public class UpgradeOption
 }
 
 /// <summary>
-/// Panel de mejoras GLOBALES (gratis), 3 opciones al azar. Se abre despues de la tienda.
+/// MENU UNICO al subir de nivel: 3 ofertas AL AZAR mezclando armas nuevas, mejoras de armas
+/// y mejoras del personaje. Todo se paga con runas; compras lo que te alcance y pulsas Continuar.
 /// Poner en un objeto SIEMPRE ACTIVO (el Canvas); 'panel' es un hijo desactivado.
-/// Para agregar mejoras: añade una entrada en BuildPool().
 /// </summary>
 public class LevelUpUI : MonoBehaviour
 {
     [SerializeField] GameObject panel;
-    [SerializeField] Button[] optionButtons;   // 3 botones
-    [SerializeField] TMP_Text[] optionLabels;  // 1 texto por boton, mismo orden
 
-    [Tooltip("Si es true se abre solo al subir de nivel. ShopUI lo apaga porque lo abre despues de la tienda.")]
-    public bool OpenOnLevelUp = true;
+    [Header("Las 3 ofertas (mezcla de armas y personaje)")]
+    [FormerlySerializedAs("characterButtons"), FormerlySerializedAs("optionButtons"), SerializeField] Button[] offerButtons;
+    [FormerlySerializedAs("characterLabels"), FormerlySerializedAs("optionLabels"), SerializeField] TMP_Text[] offerLabels;
+    [FormerlySerializedAs("weaponIcons"), SerializeField] Image[] offerIcons;   // opcional
 
+    [Header("Que puede salir")]
+    [Tooltip("Armas que pueden aparecer a la venta (sin incluir la inicial)")]
+    [SerializeField] List<WeaponData> weaponPool = new List<WeaponData>();
+    [Tooltip("Probabilidad de que cada oferta sea una mejora del personaje (el resto serian armas). 0.4 = 40%")]
+    [Range(0f, 1f)] [SerializeField] float characterOfferChance = 0.4f;
+    [Tooltip("Costo base en runas de las mejoras del personaje. 0 = gratis. Se multiplica por el nivel siguiente.")]
+    [SerializeField] int characterUpgradeBaseCost = 10;
+
+    [Header("Comun")]
+    [SerializeField] TMP_Text balanceText;
+    [SerializeField] Button continueButton;
+
+    GameManager gm;
+    WeaponInventory inventory;
     readonly List<UpgradeOption> pool = new List<UpgradeOption>();
+    readonly List<MenuOffer> offers = new List<MenuOffer>();
 
     void Awake()
     {
@@ -41,31 +70,40 @@ public class LevelUpUI : MonoBehaviour
         panel.SetActive(false);
     }
 
-    void Start() => GameManager.Instance.OnLevelUp += HandleLevelUp;
+    void Start()
+    {
+        gm = GameManager.Instance;
+        inventory = gm.Player.GetComponent<WeaponInventory>();
+        if (inventory == null) Debug.LogError("LevelUpUI: el Player no tiene WeaponInventory.", this);
+
+        gm.OnLevelUp += HandleLevelUp;
+        gm.OnCoinsChanged += _ => { if (panel.activeSelf) Refresh(); };
+        continueButton.onClick.AddListener(Close);
+
+        for (int i = 0; i < offerButtons.Length; i++)
+        {
+            int idx = i;
+            offerButtons[i].onClick.AddListener(() => Buy(idx));
+        }
+    }
 
     void OnDestroy()
     {
-        if (GameManager.Instance != null) GameManager.Instance.OnLevelUp -= HandleLevelUp;
-    }
-
-    void HandleLevelUp(int level)
-    {
-        if (OpenOnLevelUp) Open();
+        if (gm != null) gm.OnLevelUp -= HandleLevelUp;
     }
 
 #if UNITY_EDITOR
-    // Atajo de pruebas: presiona L para subir de nivel al instante.
+    // Atajos de pruebas: L = subir de nivel, K = +50 runas
     void Update()
     {
-        var gm = GameManager.Instance;
-        if (gm != null && gm.State == GameState.Playing &&
-            Keyboard.current != null && Keyboard.current.lKey.wasPressedThisFrame)
-            gm.AddXp(gm.XpToNext);
+        if (gm == null || Keyboard.current == null) return;
+        if (gm.State == GameState.Playing && Keyboard.current.lKey.wasPressedThisFrame) gm.AddXp(gm.XpToNext);
+        if (Keyboard.current.kKey.wasPressedThisFrame) gm.AddCoins(50);
     }
 #endif
 
     // ------------------------------------------------------------
-    //  MEJORAS GLOBALES (aqui agregas/editas)
+    //  MEJORAS DEL PERSONAJE (aqui agregas/editas)
     // ------------------------------------------------------------
     void BuildPool()
     {
@@ -78,7 +116,7 @@ public class LevelUpUI : MonoBehaviour
 
         pool.Add(new UpgradeOption
         {
-            title = "Zanahoria curativa", maxLevel = int.MaxValue, showLevel = false,
+            title = "Zanahoria curativa", maxLevel = int.MaxValue, showLevel = false, costFactor = 0.6f,
             describe = lv => "Recupera 30 de vida",
             apply = (p, s) => p.Heal(30f),
             isAvailable = (p, s) => p.CurrentHealth < p.maxHealth
@@ -114,46 +152,212 @@ public class LevelUpUI : MonoBehaviour
     }
 
     // ------------------------------------------------------------
-    //  PANEL
+    //  ABRIR / CERRAR
     // ------------------------------------------------------------
+    void HandleLevelUp(int level) => Open();
+
     public void Open()
     {
-        var player = GameManager.Instance.Player;
-        var stats = player.GetComponent<PlayerStats>();
+        offers.Clear();
+        offers.AddRange(PickOffers(offerButtons.Length));
 
-        var available = pool.FindAll(o => !o.IsMaxed && (o.isAvailable == null || o.isAvailable(player, stats)));
-
-        for (int i = available.Count - 1; i > 0; i--) // mezclar
+        if (offers.Count == 0)
         {
-            int j = UnityEngine.Random.Range(0, i + 1);
-            (available[i], available[j]) = (available[j], available[i]);
+            gm.ResumeAfterLevelUp(); // no hay nada que ofrecer
+            return;
         }
 
-        if (available.Count == 0) { GameManager.Instance.ResumeAfterLevelUp(); return; }
-
-        for (int i = 0; i < optionButtons.Length; i++)
-        {
-            bool has = i < available.Count;
-            optionButtons[i].gameObject.SetActive(has);
-            if (!has) continue;
-
-            UpgradeOption opt = available[i];
-            int nextLevel = opt.CurrentLevel + 1;
-            string levelTag = !opt.showLevel ? "" :
-                (opt.CurrentLevel == 0 ? "  <color=#FFD54F>NUEVA</color>" : $"  Nv. {nextLevel}");
-
-            optionLabels[i].text = $"{opt.title}{levelTag}\n<size=60%>{opt.describe(opt.CurrentLevel)}</size>";
-            optionButtons[i].onClick.RemoveAllListeners();
-            optionButtons[i].onClick.AddListener(() => Choose(opt, player, stats));
-        }
         panel.SetActive(true);
+        Refresh();
     }
 
-    void Choose(UpgradeOption opt, PlayerController player, PlayerStats stats)
+    void Close()
     {
-        opt.apply(player, stats);
-        opt.CurrentLevel++;
         panel.SetActive(false);
-        GameManager.Instance.ResumeAfterLevelUp();
+        gm.ResumeAfterLevelUp();
+    }
+
+    // ------------------------------------------------------------
+    //  GENERAR OFERTAS
+    // ------------------------------------------------------------
+    /// <summary>Saca 'amount' ofertas al azar mezclando armas y mejoras del personaje.</summary>
+    List<MenuOffer> PickOffers(int amount)
+    {
+        var weaponC = inventory != null ? BuildWeaponCandidates() : new List<MenuOffer>();
+        var charC = BuildCharacterCandidates();
+        var result = new List<MenuOffer>();
+
+        while (result.Count < amount && (weaponC.Count > 0 || charC.Count > 0))
+        {
+            bool wantCharacter = UnityEngine.Random.value < characterOfferChance;
+
+            List<MenuOffer> source;
+            if (wantCharacter && charC.Count > 0) source = charC;
+            else if (weaponC.Count > 0) source = weaponC;
+            else source = charC;
+
+            int i = UnityEngine.Random.Range(0, source.Count);
+            result.Add(source[i]);
+            source.RemoveAt(i);
+        }
+        return result;
+    }
+
+    List<MenuOffer> BuildWeaponCandidates()
+    {
+        var list = new List<MenuOffer>();
+
+        if (inventory.HasFreeSlot)
+            foreach (var d in weaponPool)
+                if (d != null && !inventory.Has(d)) list.Add(NewWeaponOffer(d));
+
+        foreach (var w in inventory.Weapons)
+            foreach (WeaponStat s in Enum.GetValues(typeof(WeaponStat)))
+                if (w.GetLevel(s) < w.GetMaxLevel(s)) list.Add(WeaponUpgradeOffer(w, s));
+
+        return list;
+    }
+
+    List<MenuOffer> BuildCharacterCandidates()
+    {
+        var player = gm.Player;
+        var stats = player.GetComponent<PlayerStats>();
+        var list = new List<MenuOffer>();
+
+        foreach (var opt in pool)
+        {
+            if (opt.IsMaxed || (opt.isAvailable != null && !opt.isAvailable(player, stats))) continue;
+            list.Add(CharacterOffer(opt, player, stats));
+        }
+        return list;
+    }
+
+    MenuOffer NewWeaponOffer(WeaponData d)
+    {
+        return new MenuOffer
+        {
+            title = "Nueva arma: " + d.weaponName,
+            description = d.description,
+            icon = d.icon,
+            cost = d.price,
+            canBuy = () => inventory.HasFreeSlot && !inventory.Has(d),
+            apply = () => inventory.AddWeapon(d)
+        };
+    }
+
+    MenuOffer WeaponUpgradeOffer(WeaponBase w, WeaponStat s)
+    {
+        int level = w.GetLevel(s);
+        int max = w.GetMaxLevel(s);
+        var d = w.Data;
+        string title, desc;
+
+        switch (s)
+        {
+            case WeaponStat.Damage:
+                title = d.weaponName + ": mas dano";
+                desc = $"+{Mathf.RoundToInt(d.damageStep * 100)}% de dano";
+                break;
+            case WeaponStat.Speed:
+                title = d.weaponName + ": mas rapido";
+                desc = $"-{Mathf.RoundToInt(d.speedStep * 100)}% de espera";
+                break;
+            case WeaponStat.Range:
+                title = d.weaponName + ": mas rango";
+                desc = $"+{Mathf.RoundToInt(d.rangeStep * 100)}% de rango";
+                break;
+            default:
+                title = d.weaponName + ": +1 " + CountNoun(d.kind);
+                desc = "Mas ataques a la vez";
+                break;
+        }
+
+        return new MenuOffer
+        {
+            title = title,
+            description = $"{desc}  (Nv. {level + 1}/{max})",
+            icon = d.icon,
+            cost = d.upgradeBaseCost * (level + 1) * (s == WeaponStat.Count ? 2 : 1),
+            apply = () => w.Upgrade(s)
+        };
+    }
+
+    MenuOffer CharacterOffer(UpgradeOption opt, PlayerController player, PlayerStats stats)
+    {
+        int next = opt.CurrentLevel + 1;
+        int levelMult = opt.showLevel ? next : 1;
+        string desc = opt.describe(opt.CurrentLevel);
+        if (opt.showLevel) desc += $"  (Nv. {next}/{opt.maxLevel})";
+
+        return new MenuOffer
+        {
+            title = opt.title,
+            description = desc,
+            cost = Mathf.RoundToInt(characterUpgradeBaseCost * opt.costFactor * levelMult),
+            apply = () => { opt.apply(player, stats); opt.CurrentLevel++; }
+        };
+    }
+
+    static string CountNoun(WeaponKind k)
+    {
+        switch (k)
+        {
+            case WeaponKind.Melee: return "direccion";
+            case WeaponKind.Projectile: return "proyectil";
+            case WeaponKind.Orbit: return "orbe";
+            case WeaponKind.Pulse: return "onda";
+            case WeaponKind.Boomerang: return "boomerang";
+            default: return "hacha";
+        }
+    }
+
+    // ------------------------------------------------------------
+    //  COMPRAR / ACTUALIZAR PANTALLA
+    // ------------------------------------------------------------
+    void Buy(int index)
+    {
+        if (index >= offers.Count) return;
+        var o = offers[index];
+        if (o.purchased || (o.canBuy != null && !o.canBuy())) return;
+        if (!gm.TrySpendCoins(o.cost)) return;
+
+        o.apply();
+        o.purchased = true;
+        Refresh();
+    }
+
+    void Refresh()
+    {
+        if (balanceText != null) balanceText.text = "Runas: " + gm.CoinBalance;
+
+        for (int i = 0; i < offerButtons.Length; i++)
+        {
+            bool has = i < offers.Count;
+            offerButtons[i].gameObject.SetActive(has);
+            if (!has) continue;
+
+            var o = offers[i];
+            bool affordable = gm.CoinBalance >= o.cost;
+            bool allowed = o.canBuy == null || o.canBuy();
+            offerButtons[i].interactable = !o.purchased && affordable && allowed;
+
+            if (o.purchased)
+            {
+                offerLabels[i].text = $"{o.title}\n<size=60%><color=#9BE564>COMPRADO</color></size>";
+            }
+            else
+            {
+                string price = o.cost == 0
+                    ? "<color=#9BE564>GRATIS</color>"
+                    : $"<color={(affordable ? "#FFD54F" : "#FF6B6B")}>{o.cost} runas</color>";
+                offerLabels[i].text = $"{o.title}\n<size=60%>{o.description}</size>\n<size=70%>{price}</size>";
+            }
+
+            if (offerIcons != null && i < offerIcons.Length && offerIcons[i] != null)
+            {
+                offerIcons[i].sprite = o.icon;
+                offerIcons[i].enabled = o.icon != null;
+            }
+        }
     }
 }

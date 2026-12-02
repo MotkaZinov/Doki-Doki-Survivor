@@ -18,11 +18,11 @@ MonoBehaviour:
   kind: 4
   tint: {r: 1, g: 1, b: 1, a: 1}
   visualPrefab: {fileID: 0}
-  damage: 7
+  damage: 10
   cooldown: 2.4
-  range: 2.4
+  range: 10
   count: 1
-  speed: 8
+  speed: 15
   hitRadius: 0.38
   pierce: 35
   price: 35

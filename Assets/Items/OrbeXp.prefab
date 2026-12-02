@@ -138,7 +138,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Pickup
   type: 0
-  amount: 10
-  magnetRadius: 5
-  magnetSpeed: 5
+  amount: 1
+  magnetRadius: 9
+  magnetSpeed: 15
   collectDistance: 5
+  sortingOffset: 0

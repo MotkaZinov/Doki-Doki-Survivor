@@ -18,9 +18,9 @@ MonoBehaviour:
   kind: 3
   tint: {r: 0.97508305, g: 0, b: 0.97979677, a: 1}
   visualPrefab: {fileID: 0}
-  damage: 4
+  damage: 9
   cooldown: 2
-  range: 2.2
+  range: 8
   count: 1
   speed: 0
   hitRadius: 1

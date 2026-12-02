@@ -30,12 +30,12 @@ public class WeaponProjectile : MonoBehaviour
         GameObject go;
         if (data.visualPrefab != null)
         {
-            go = Instantiate(data.visualPrefab, pos, Quaternion.identity);
+            go = Instantiate(data.visualPrefab, SortingUtil.AtPlayerZ(pos), Quaternion.identity);
         }
         else
         {
             go = new GameObject("Weapon_" + data.weaponName);
-            go.transform.position = pos;
+            go.transform.position = SortingUtil.AtPlayerZ(pos);
             var sr = go.AddComponent<SpriteRenderer>();
             sr.color = data.tint;
             sr.sortingOrder = 10;
@@ -55,6 +55,8 @@ public class WeaponProjectile : MonoBehaviour
                     break;
             }
         }
+
+        SortingUtil.Apply(go, 1);
 
         var p = go.AddComponent<WeaponProjectile>();
         p.mode = mode;

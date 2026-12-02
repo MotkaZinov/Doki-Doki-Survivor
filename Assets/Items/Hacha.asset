@@ -20,10 +20,10 @@ MonoBehaviour:
   visualPrefab: {fileID: 0}
   damage: 10
   cooldown: 1.8
-  range: 0.8
-  count: 1
-  speed: 3
-  hitRadius: 0.3
+  range: 1
+  count: 2
+  speed: 15
+  hitRadius: 2
   pierce: 40
   price: 45
   upgradeBaseCost: 8

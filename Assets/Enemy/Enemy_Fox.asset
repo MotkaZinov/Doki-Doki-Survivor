@@ -14,18 +14,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
   enemyName: fox
   prefab: {fileID: 523837021279100010, guid: 18fcebb22e03512a589d642667c67175, type: 3}
-  maxHealth: 2
+  maxHealth: 10
   moveSpeed: 2
   contactDamage: 5
   damageCooldown: 0.8
   scoreValue: 10
   xpOrbPrefab: {fileID: 8053027225127122287, guid: 12358b8995dd7c02aa240ec7fa68b15a, type: 3}
-  xpAmount: 1
-  xpDropChance: 1
+  xpAmount: 4
+  xpDropChance: 0.825
   coinPrefab: {fileID: 7190774421511888765, guid: 8ab23dba3fde79d22a7fcc3bb6d3775f, type: 3}
-  coinAmount: 1
-  coinDropChance: 0.661
-  unlockMinute: 0
+  coinAmount: 5
+  coinDropChance: 0.45
+  unlockMinute: 2
   lastMinute: -1
   spawnWeight: 1
   scalesWithDifficulty: 1
