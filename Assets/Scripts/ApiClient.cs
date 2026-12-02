@@ -34,6 +34,23 @@ public class TopResponse
     public ScoreRow[] scores;
 }
 
+[Serializable]
+public class RankRow
+{
+    public string nombre;
+    public int total_puntos;   // suma de todas sus partidas
+    public int partidas;
+    public int mejor_partida;
+}
+
+[Serializable]
+public class Top5Response
+{
+    public bool ok;
+    public string error;
+    public RankRow[] ranking;
+}
+
 /// <summary>
 /// Comunicacion con la API. Todos los metodos son corrutinas:
 ///   StartCoroutine(ApiClient.Login(nombre, pass, r => { ... }));
@@ -110,6 +127,22 @@ public static class ApiClient
             }
             if (r == null)
                 r = new TopResponse { ok = false, error = reached ? "El servidor no respondio correctamente" : "No se pudo conectar con el servidor" };
+            done(r);
+        });
+    }
+
+    public static IEnumerator GetTop5(Action<Top5Response> done)
+    {
+        yield return Request("GET", "/ranking/top5", null, (reached, body) =>
+        {
+            Top5Response r = null;
+            if (reached)
+            {
+                try { r = JsonUtility.FromJson<Top5Response>(body); } catch { }
+            }
+            if (r == null)
+                r = new Top5Response { ok = false, error = reached ? "El servidor no respondio correctamente" : "No se pudo conectar con el servidor" };
+            if (r.ranking == null) r.ranking = new RankRow[0];
             done(r);
         });
     }
