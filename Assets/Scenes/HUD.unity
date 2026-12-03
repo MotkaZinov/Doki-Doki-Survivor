@@ -1166,7 +1166,7 @@ Camera:
   far clip plane: 1000
   field of view: 34
   orthographic: 1
-  orthographic size: 15.875
+  orthographic size: 16.34375
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -1269,7 +1269,11 @@ MonoBehaviour:
   - {fileID: 11400000, guid: af3c1a05807562b9d887e94b46a60a79, type: 2}
   - {fileID: 11400000, guid: 65c3e70b9eb1b36d99f5917fe0dbd6ce, type: 2}
   cam: {fileID: 519420031}
-  spawnPadding: 2
+  spawnPadding: 3
+  bosses:
+  - boss: {fileID: 11400000, guid: 6668c751dc4ee737e8ebad13a8a41b37, type: 2}
+    spawnMinute: 2
+    spawned: 0
 --- !u!4 &611845821
 Transform:
   m_ObjectHideFlags: 0
@@ -6226,6 +6230,14 @@ PrefabInstance:
     - target: {fileID: 3190391391182382167, guid: 15e665329a11609879854cc7a4ee137c, type: 3}
       propertyPath: m_LocalPosition.z
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4628065482813418708, guid: 15e665329a11609879854cc7a4ee137c, type: 3}
+      propertyPath: moveSpeed
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 4628065482813418708, guid: 15e665329a11609879854cc7a4ee137c, type: 3}
+      propertyPath: invulnerabilitySeconds
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 4713408744572513600, guid: 15e665329a11609879854cc7a4ee137c, type: 3}
       propertyPath: m_Name

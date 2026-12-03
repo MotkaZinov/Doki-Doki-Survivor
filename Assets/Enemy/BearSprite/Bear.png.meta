@@ -1,19 +1,10 @@
 fileFormatVersion: 2
-guid: 4b3f053b00b15681ea3a5f7ed9a0ca8e
+guid: 27180746eb09b1776b4684cbea39bc35
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -5592271828654480506
-    second: BearWalk_Back_0
-  - first:
-      213: 3396557722040338651
-    second: BearWalk_Back_1
-  - first:
-      213: 3592578348683269380
-    second: BearWalk_Back_2
-  - first:
-      213: 5052524989171286003
-    second: BearWalk_Back_3
+      213: 4693792977596894205
+    second: Bear_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -120,55 +111,24 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: BearWalk_Back_0
-      rect:
-        serializedVersion: 2
-        x: 15
-        y: 76
-        width: 36
-        height: 41
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 68320a5a6624462b0800000000000000
-      internalID: -5592271828654480506
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BearWalk_Back_1
-      rect:
-        serializedVersion: 2
-        x: 79
-        y: 76
-        width: 36
-        height: 41
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: bd80351a04ff22f20800000000000000
-      internalID: 3396557722040338651
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BearWalk_Back_2
+      name: Bear_0
       rect:
         serializedVersion: 2
         x: 15
@@ -183,30 +143,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 405960d49f66bd130800000000000000
-      internalID: 3592578348683269380
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BearWalk_Back_3
-      rect:
-        serializedVersion: 2
-        x: 79
-        y: 12
-        width: 36
-        height: 41
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 3ffb65e45bc2e1640800000000000000
-      internalID: 5052524989171286003
+      spriteID: dfbc2e628d3b32140800000000000000
+      internalID: 4693792977596894205
       vertices: []
       indices: 
       edges: []
@@ -225,10 +163,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      BearWalk_Back_0: -5592271828654480506
-      BearWalk_Back_1: 3396557722040338651
-      BearWalk_Back_2: 3592578348683269380
-      BearWalk_Back_3: 5052524989171286003
+      Bear_0: 4693792977596894205
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

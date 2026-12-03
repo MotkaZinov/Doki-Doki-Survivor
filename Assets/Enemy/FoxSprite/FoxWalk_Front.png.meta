@@ -1,19 +1,19 @@
 fileFormatVersion: 2
-guid: 772f06e5182423379a05ea52c63cf3b7
+guid: f1e03e80b2943c771bf3a2d2ecdb68dc
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 171938438903603103
-    second: BearWalk_Side_0
+      213: 2990120516024440957
+    second: FoxWalk_Front_0
   - first:
-      213: -5978206922282043027
-    second: BearWalk_Side_1
+      213: 5052861603744570069
+    second: FoxWalk_Front_1
   - first:
-      213: -5565318470734573675
-    second: BearWalk_Side_2
+      213: 2906171012487272902
+    second: FoxWalk_Front_2
   - first:
-      213: 256582203796785634
-    second: BearWalk_Side_3
+      213: -8642611355221984891
+    second: FoxWalk_Front_3
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -120,17 +120,30 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: BearWalk_Side_0
+      name: FoxWalk_Front_0
       rect:
         serializedVersion: 2
-        x: 18
-        y: 76
-        width: 30
-        height: 43
+        x: 19
+        y: 81
+        width: 27
+        height: 34
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -139,20 +152,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: f9f95166919d26200800000000000000
-      internalID: 171938438903603103
+      spriteID: d789e3954ca0f7920800000000000000
+      internalID: 2990120516024440957
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: BearWalk_Side_1
+      name: FoxWalk_Front_1
       rect:
         serializedVersion: 2
-        x: 82
-        y: 76
-        width: 30
-        height: 43
+        x: 83
+        y: 81
+        width: 27
+        height: 34
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -161,20 +174,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: d69f8936a74290da0800000000000000
-      internalID: -5978206922282043027
+      spriteID: 5dad76e7bde5f1640800000000000000
+      internalID: 5052861603744570069
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: BearWalk_Side_2
+      name: FoxWalk_Front_2
       rect:
         serializedVersion: 2
-        x: 18
-        y: 12
-        width: 30
-        height: 43
+        x: 19
+        y: 17
+        width: 27
+        height: 34
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -183,20 +196,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 59f02f1565404c2b0800000000000000
-      internalID: -5565318470734573675
+      spriteID: 6c957d7632bc45820800000000000000
+      internalID: 2906171012487272902
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: BearWalk_Side_3
+      name: FoxWalk_Front_3
       rect:
         serializedVersion: 2
-        x: 82
-        y: 12
-        width: 30
-        height: 43
+        x: 83
+        y: 17
+        width: 27
+        height: 34
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -205,8 +218,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 2e98ef8a7209f8300800000000000000
-      internalID: 256582203796785634
+      spriteID: 5897c3053c64f0880800000000000000
+      internalID: -8642611355221984891
       vertices: []
       indices: 
       edges: []
@@ -225,10 +238,10 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      BearWalk_Side_0: 171938438903603103
-      BearWalk_Side_1: -5978206922282043027
-      BearWalk_Side_2: -5565318470734573675
-      BearWalk_Side_3: 256582203796785634
+      FoxWalk_Front_0: 2990120516024440957
+      FoxWalk_Front_1: 5052861603744570069
+      FoxWalk_Front_2: 2906171012487272902
+      FoxWalk_Front_3: -8642611355221984891
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

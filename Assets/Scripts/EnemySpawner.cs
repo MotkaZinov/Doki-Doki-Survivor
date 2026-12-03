@@ -1,17 +1,31 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Pool;
 
-/// <summary>
-/// Spawner estilo Vampire Survivors: aparecen en un anillo fuera de camara,
-/// con tasa y stats segun Difficulty. Usa object pooling.
-/// </summary>
+/// <summary>Un jefe y el minuto de la run en que aparece.</summary>
+[Serializable]
+public class BossSpawn
+{
+    public EnemyData boss;
+    [Tooltip("Minuto de la run en que aparece (2.5 = 2 min 30 s)")]
+    public float spawnMinute = 2f;
+    [HideInInspector] public bool spawned;
+}
+
+
 public class EnemySpawner : MonoBehaviour
 {
     [SerializeField] Difficulty difficulty;
     [SerializeField] List<EnemyData> enemyTypes = new List<EnemyData>();
     [SerializeField] Camera cam;
     [SerializeField] float spawnPadding = 2f;
+
+    [Header("Jefes")]
+    [SerializeField] List<BossSpawn> bosses = new List<BossSpawn>();
+
+    /// <summary>Se lanza cuando aparece un jefe (por si quieres mostrar un aviso).</summary>
+    public event Action<EnemyData> OnBossSpawned;
 
     readonly Dictionary<EnemyData, ObjectPool<EnemyController>> pools = new Dictionary<EnemyData, ObjectPool<EnemyController>>();
     int activeCount;
@@ -20,12 +34,31 @@ public class EnemySpawner : MonoBehaviour
     void Awake()
     {
         if (cam == null) cam = Camera.main;
+        foreach (var b in bosses) b.spawned = false;
+    }
+
+    void Start()
+    {
+        string problem = null;
+        if (difficulty == null) problem = "Falta asignar 'Difficulty' en el EnemySpawner.";
+        else if (cam == null) problem = "No hay camara: asigna 'Cam' o ponle el tag MainCamera a la Main Camera.";
+        else if (GameManager.Instance == null) problem = "No hay un GameManager en la escena.";
+        else if (GameManager.Instance.Player == null) problem = "El GameManager no tiene asignado el Player.";
+        else if (enemyTypes.Count == 0) problem = "La lista 'Enemy Types' esta vacia.";
+
+        if (problem != null)
+        {
+            Debug.LogError("EnemySpawner desactivado. " + problem, this);
+            enabled = false;
+        }
     }
 
     void Update()
     {
         var gm = GameManager.Instance;
         if (gm == null || gm.State != GameState.Playing) return;
+
+        CheckBosses(gm.ElapsedMinutes);
 
         accumulator += difficulty.SpawnRate * Time.deltaTime;
         while (accumulator >= 1f)
@@ -35,13 +68,36 @@ public class EnemySpawner : MonoBehaviour
         }
     }
 
+    void CheckBosses(float minute)
+    {
+        foreach (var b in bosses)
+        {
+            if (b.spawned || b.boss == null || minute < b.spawnMinute) continue;
+            b.spawned = true;
+            SpawnEnemy(b.boss);
+            OnBossSpawned?.Invoke(b.boss);
+        }
+    }
+
     void SpawnOne()
     {
         EnemyData data = PickEnemy();
-        if (data == null || data.prefab == null) return;
+        if (data != null) SpawnEnemy(data);
+    }
 
+    void SpawnEnemy(EnemyData data)
+    {
+        if (data == null || data.prefab == null)
+        {
+            Debug.LogWarning("EnemySpawner: un EnemyData no tiene prefab asignado.", this);
+            return;
+        }
+
+        // Calculamos la posicion ANTES de sacar al enemigo del pool,
+        // asi nunca queda un enemigo activo sin inicializar.
+        Vector2 pos = GetSpawnPosition();
         EnemyController e = GetPool(data).Get();
-        e.transform.position = GetSpawnPosition();
+        e.transform.position = pos;
         e.Initialize(data, GameManager.Instance.Player.transform, difficulty.HealthMult, difficulty.DamageMult);
     }
 
@@ -53,7 +109,7 @@ public class EnemySpawner : MonoBehaviour
             if (IsAvailable(d, minute)) total += d.spawnWeight;
         if (total <= 0f) return null;
 
-        float roll = Random.value * total;
+        float roll = UnityEngine.Random.value * total;
         foreach (var d in enemyTypes)
         {
             if (!IsAvailable(d, minute)) continue;
@@ -77,7 +133,7 @@ public class EnemySpawner : MonoBehaviour
         float halfW = halfH * cam.aspect;
         float radius = Mathf.Sqrt(halfW * halfW + halfH * halfH) + spawnPadding;
         Vector2 center = GameManager.Instance.Player.transform.position;
-        return center + Random.insideUnitCircle.normalized * radius;
+        return center + UnityEngine.Random.insideUnitCircle.normalized * radius;
     }
 
     ObjectPool<EnemyController> GetPool(EnemyData data)

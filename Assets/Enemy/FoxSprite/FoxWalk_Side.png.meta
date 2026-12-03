@@ -1,19 +1,19 @@
 fileFormatVersion: 2
-guid: cf85a38913196dbc9a38eae211344524
+guid: 791c50ddd0142e0b797394ccd9b89d43
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 3967592190185306484
-    second: FoxWalk_Back_0
+      213: 8834782491476656717
+    second: FoxWalk_Side_0
   - first:
-      213: -6402869573332409750
-    second: FoxWalk_Back_1
+      213: -5048235799300612515
+    second: FoxWalk_Side_1
   - first:
-      213: 2783755271374662326
-    second: FoxWalk_Back_2
+      213: -3958013968607444432
+    second: FoxWalk_Side_2
   - first:
-      213: -3636752663568600476
-    second: FoxWalk_Back_3
+      213: 2532219302007708740
+    second: FoxWalk_Side_3
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -120,17 +120,30 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: FoxWalk_Back_0
+      name: FoxWalk_Side_0
       rect:
         serializedVersion: 2
-        x: 19
+        x: 17
         y: 81
         width: 27
-        height: 34
+        height: 35
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -139,20 +152,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 479fb956318bf0730800000000000000
-      internalID: 3967592190185306484
+      spriteID: d428e480ed37b9a70800000000000000
+      internalID: 8834782491476656717
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FoxWalk_Back_1
+      name: FoxWalk_Side_1
       rect:
         serializedVersion: 2
-        x: 83
+        x: 81
         y: 81
         width: 27
-        height: 34
+        height: 35
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -161,20 +174,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: a626d520c007427a0800000000000000
-      internalID: -6402869573332409750
+      spriteID: d5ed648894011f9b0800000000000000
+      internalID: -5048235799300612515
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FoxWalk_Back_2
+      name: FoxWalk_Side_2
       rect:
         serializedVersion: 2
-        x: 19
+        x: 17
         y: 17
         width: 27
-        height: 34
+        height: 35
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -183,20 +196,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 6ba68eb9ba2e1a620800000000000000
-      internalID: 2783755271374662326
+      spriteID: 0328e19144f4219c0800000000000000
+      internalID: -3958013968607444432
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FoxWalk_Back_3
+      name: FoxWalk_Side_3
       rect:
         serializedVersion: 2
-        x: 83
+        x: 81
         y: 17
         width: 27
-        height: 34
+        height: 35
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -205,8 +218,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 462b90888b8a78dc0800000000000000
-      internalID: -3636752663568600476
+      spriteID: 44c9e85f900442320800000000000000
+      internalID: 2532219302007708740
       vertices: []
       indices: 
       edges: []
@@ -225,10 +238,10 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      FoxWalk_Back_0: 3967592190185306484
-      FoxWalk_Back_1: -6402869573332409750
-      FoxWalk_Back_2: 2783755271374662326
-      FoxWalk_Back_3: -3636752663568600476
+      FoxWalk_Side_0: 8834782491476656717
+      FoxWalk_Side_1: -5048235799300612515
+      FoxWalk_Side_2: -3958013968607444432
+      FoxWalk_Side_3: 2532219302007708740
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

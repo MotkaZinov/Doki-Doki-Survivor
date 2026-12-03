@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 81817e5065943fcb3ae708266f301c59, type: 3}
+  m_Name: Boos_Momonga
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyData
+  enemyName: Momonga
+  prefab: {fileID: 6751147070853985502, guid: 1a4762d8f99197ac4a264bdbc0d41fb7, type: 3}
+  maxHealth: 59
+  moveSpeed: 2.5
+  contactDamage: 10
+  damageCooldown: 0.8
+  knockbackResistance: 0
+  scoreValue: 50
+  xpOrbPrefab: {fileID: 0}
+  xpAmount: 15
+  xpDropChance: 1
+  coinPrefab: {fileID: 0}
+  coinAmount: 20
+  coinDropChance: 1
+  unlockMinute: 0
+  lastMinute: -1
+  spawnWeight: 0
+  scalesWithDifficulty: 0
