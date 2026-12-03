@@ -13,7 +13,7 @@ public class WeaponProjectile : MonoBehaviour
     const float AxeGravity = 18f;
 
     Mode mode;
-    float damage, speed, hitRadius, maxDistance, age;
+    float damage, speed, hitRadius, maxDistance, age, knockback;
     int pierceLeft;
     LayerMask mask;
     Transform owner;
@@ -62,6 +62,7 @@ public class WeaponProjectile : MonoBehaviour
         p.mode = mode;
         p.dir = dir.sqrMagnitude > 0.0001f ? dir.normalized : Vector2.right;
         p.damage = damage;
+        p.knockback = data.knockback;
         p.speed = speed;
         p.hitRadius = hitRadius;
         p.maxDistance = maxDistance;
@@ -127,7 +128,7 @@ public class WeaponProjectile : MonoBehaviour
             var e = tmp[i];
             if (lastHit.TryGetValue(e, out float t) && Time.time - t < RehitDelay) continue;
             lastHit[e] = Time.time;
-            e.TakeDamage(damage);
+            e.TakeHit(damage, transform.position, knockback);
 
             if (mode == Mode.Straight)
             {

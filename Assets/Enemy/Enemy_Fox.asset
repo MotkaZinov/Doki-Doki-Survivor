@@ -18,6 +18,7 @@ MonoBehaviour:
   moveSpeed: 2
   contactDamage: 5
   damageCooldown: 0.8
+  knockbackResistance: 0
   scoreValue: 10
   xpOrbPrefab: {fileID: 8053027225127122287, guid: 12358b8995dd7c02aa240ec7fa68b15a, type: 3}
   xpAmount: 4
@@ -25,7 +26,7 @@ MonoBehaviour:
   coinPrefab: {fileID: 7190774421511888765, guid: 8ab23dba3fde79d22a7fcc3bb6d3775f, type: 3}
   coinAmount: 5
   coinDropChance: 0.45
-  unlockMinute: 2
+  unlockMinute: 1.5
   lastMinute: -1
   spawnWeight: 1
   scalesWithDifficulty: 1

@@ -32,7 +32,7 @@ public class OrbitWeapon : WeaponBase
                 var e = tmp[h];
                 if (lastHit.TryGetValue(e, out float t) && Time.time - t < rehit) continue;
                 lastHit[e] = Time.time;
-                e.TakeDamage(Damage);
+                e.TakeHit(Damage, orbs[i].position, Data.knockback);
             }
         }
     }

@@ -39,6 +39,14 @@ public static class SortingUtil
         }
     }
 
+    /// <summary>Igual que Apply pero para cualquier Renderer (por ejemplo el texto TextMeshPro).</summary>
+    public static void ApplyToRenderer(Renderer r, int orderOffset)
+    {
+        if (r == null || !TryGetPlayerRenderer()) return;
+        r.sortingLayerID = playerRenderer.sortingLayerID;
+        r.sortingOrder = playerRenderer.sortingOrder + orderOffset;
+    }
+
     /// <summary>Profundidad (Z) a la que se dibuja el sprite visible del jugador.</summary>
     public static float PlayerDepth()
     {

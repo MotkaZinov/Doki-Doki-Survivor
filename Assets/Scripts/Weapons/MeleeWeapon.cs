@@ -37,7 +37,7 @@ public class MeleeWeapon : WeaponBase
 
             WeaponUtil.OverlapEnemies(center, radius, inv.EnemyLayer, hits);
             for (int h = 0; h < hits.Count; h++)
-                if (alreadyHit.Add(hits[h])) hits[h].TakeDamage(Damage);
+                if (alreadyHit.Add(hits[h])) hits[h].TakeHit(Damage, player.transform.position, Data.knockback);
 
             if (Data.visualPrefab != null)
             {

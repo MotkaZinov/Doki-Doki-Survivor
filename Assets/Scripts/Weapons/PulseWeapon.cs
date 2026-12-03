@@ -34,7 +34,7 @@ public class PulseWeapon : WeaponBase
         float r = Range;
 
         WeaponUtil.OverlapEnemies(center, r, inv.EnemyLayer, tmp);
-        for (int i = 0; i < tmp.Count; i++) tmp[i].TakeDamage(Damage);
+        for (int i = 0; i < tmp.Count; i++) tmp[i].TakeHit(Damage, center, Data.knockback);
 
         SimpleVfx.Spawn(center, r * 0.6f, r * 2f,
             new Color(Data.tint.r, Data.tint.g, Data.tint.b, 0.45f), 0.3f);

@@ -33,6 +33,8 @@ public class WeaponData : ScriptableObject
     public float hitRadius = 0.3f;
     [Tooltip("Cuantos enemigos atraviesa un proyectil recto")]
     [Min(1)] public int pierce = 1;
+    [Tooltip("Cuanto empuja a los enemigos al golpearlos (unidades/s). 0 = no empuja")]
+    public float knockback = 6f;
 
     [Header("Tienda")]
     [Tooltip("Costo en runas de comprar el arma por primera vez")]

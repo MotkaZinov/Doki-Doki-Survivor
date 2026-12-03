@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: Orbes
   m_EditorClassIdentifier: Assembly-CSharp::WeaponData
   weaponName: Orbes
-  description: Ataque magico a distancia
-  icon: {fileID: 0}
+  description: Orbes de sangre que giran al rededor de ti!
+  icon: {fileID: 4243337852175698468, guid: 4c4fee4347ca844428b83e1d1d9a447a, type: 3}
   kind: 2
   tint: {r: 0, g: 0.24662578, b: 1, a: 1}
-  visualPrefab: {fileID: 0}
+  visualPrefab: {fileID: 4098234600034869031, guid: 23ae0dc7036e2e6c7abeb4b65b93be5c, type: 3}
   damage: 5
   cooldown: 1
   range: 5
@@ -25,6 +25,7 @@ MonoBehaviour:
   speed: 180
   hitRadius: 1
   pierce: 24
+  knockback: 6
   price: 24
   upgradeBaseCost: 8
   damageStep: 0.25
