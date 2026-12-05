@@ -19,6 +19,9 @@ MonoBehaviour:
   contactDamage: 5
   damageCooldown: 0.8
   knockbackResistance: 0
+  hurtSound: {fileID: 8300000, guid: f2237c6ffb1df7f01afd6f66d3fed050, type: 3}
+  deathSound: {fileID: 8300000, guid: b3b0bdc2a97bb40c5abecb3dfda39ba5, type: 3}
+  sfxVolume: 0.6
   scoreValue: 10
   xpOrbPrefab: {fileID: 8053027225127122287, guid: 12358b8995dd7c02aa240ec7fa68b15a, type: 3}
   xpAmount: 4

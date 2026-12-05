@@ -113,7 +113,11 @@ public class EnemyController : MonoBehaviour, IDamageable
         if (IsDead) return;
         DamagePopup.Spawn(transform.position, amount);
         TakeDamage(amount);
-        if (!IsDead) ApplyKnockback(sourcePosition, knockbackForce);
+        if (!IsDead)
+        {
+            ApplyKnockback(sourcePosition, knockbackForce);
+            if (data != null) GameSfx.Play(data.hurtSound, data.sfxVolume, 0.1f, 0.06f);
+        }
     }
 
     protected virtual void ApplyKnockback(Vector2 sourcePosition, float force)
@@ -140,6 +144,8 @@ public class EnemyController : MonoBehaviour, IDamageable
     {
         IsDead = true;
         rb.linearVelocity = Vector2.zero;
+        if (data != null)
+            GameSfx.Play(data.deathSound != null ? data.deathSound : data.hurtSound, data.sfxVolume, 0.1f, 0.06f);
         DropRewards();
         if (GameManager.Instance != null) GameManager.Instance.RegisterKill(data);
         OnAnyEnemyDied?.Invoke(this);

@@ -484,6 +484,7 @@ GameObject:
   - component: {fileID: 940790659}
   - component: {fileID: 940790658}
   - component: {fileID: 940790657}
+  - component: {fileID: 940790660}
   m_Layer: 5
   m_Name: Volver
   m_TagString: Untagged
@@ -499,7 +500,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 940790655}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 11}
   m_LocalScale: {x: 1.5470765, y: 1.8434476, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -593,6 +594,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 940790655}
   m_CullTransparentMesh: 1
+--- !u!114 &940790660
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 940790655}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6eb351997f3b223be8e964d80fed7b80, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonSound
+  clickSound: {fileID: 8300000, guid: 6187269b67051ba2e9490c86fea8989e, type: 3}
+  hoverSound: {fileID: 8300000, guid: 5dbe92dc337e97c5c8293ae52fb479b3, type: 3}
+  volume: 0.8
 --- !u!1 &1225591142
 GameObject:
   m_ObjectHideFlags: 0
@@ -619,7 +635,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1225591142}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -820,7 +836,7 @@ Camera:
   far clip plane: 1000
   field of view: 34
   orthographic: 1
-  orthographic size: 16.34375
+  orthographic size: 15.90625
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -1807,7 +1823,7 @@ MonoBehaviour:
   loadOnStart: 1
   openButton: {fileID: 0}
   scoreColumnPercent: 65
-  goldColor: {r: 0.7882353, g: 0.5921569, b: 0, a: 1}
+  goldColor: {r: 0.9152826, g: 0.69503814, b: 0.02990012, a: 1}
   silverColor: {r: 0.4862745, g: 0.5411765, b: 0.6, a: 1}
   bronzeColor: {r: 0.627451, g: 0.38039216, b: 0.16862746, a: 1}
   otherColor: {r: 0.3529412, g: 0.23921569, b: 0.22745098, a: 1}
@@ -1816,6 +1832,6 @@ MonoBehaviour:
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
+  - {fileID: 2127215701}
   - {fileID: 1273851557}
   - {fileID: 392021940}
-  - {fileID: 2127215701}

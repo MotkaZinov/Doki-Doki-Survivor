@@ -21,6 +21,13 @@ public class EnemyData : ScriptableObject
     [Tooltip("0 = se deja empujar por completo, 1 = inmune al empuje (jefes)")]
     [Range(0f, 1f)] public float knockbackResistance = 0f;
 
+    [Header("Sonidos (opcional)")]
+    [Tooltip("Suena cada vez que este enemigo recibe dano")]
+    public AudioClip hurtSound;
+    [Tooltip("Suena al morir. Si esta vacio, suena el de dano")]
+    public AudioClip deathSound;
+    [Range(0f, 1f)] public float sfxVolume = 0.6f;
+
     [Header("Recompensas")]
     [Tooltip("Puntos que suma a la puntuacion al morir")]
     public int scoreValue = 10;

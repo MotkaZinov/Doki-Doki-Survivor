@@ -132,7 +132,7 @@ GameObject:
   m_Layer: 0
   m_Name: SceneLoader
   m_TagString: Untagged
-  m_Icon: {fileID: 0}
+  m_Icon: {fileID: 2974397684917235467, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
@@ -148,6 +148,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 282e0d44c9d6efa11961c85ca9ef9c62, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SceneLoader
+  clickSound: {fileID: 8300000, guid: 17597466842a11c1db8b78a59a3f9f06, type: 3}
+  clickVolume: 0.8
 --- !u!4 &324431838
 Transform:
   m_ObjectHideFlags: 0
@@ -521,7 +523,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 489088501}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 324431837}
+        m_TargetAssemblyTypeName: SceneLoader, Assembly-CSharp
+        m_MethodName: Load
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: RankingMenu
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &489088501
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -721,14 +735,14 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 324431837}
         m_TargetAssemblyTypeName: SceneLoader, Assembly-CSharp
-        m_MethodName: Quit
-        m_Mode: 1
+        m_MethodName: Load
+        m_Mode: 5
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument: 
+          m_StringArgument: login
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &513069240
@@ -1158,6 +1172,57 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 610292371}
   m_CullTransparentMesh: 1
+--- !u!1 &632329736
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 632329738}
+  - component: {fileID: 632329737}
+  m_Layer: 0
+  m_Name: MusicManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &632329737
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 632329736}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bb98d1c22dfc5f471b7b0f504fb89104, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MusicManager
+  defaultMusic: {fileID: 8300000, guid: 0606fcea445e5a33691c07705ac6c849, type: 3}
+  sceneTracks:
+  - sceneName: HUD
+    clip: {fileID: 8300000, guid: 432d5914780960d50809dfcde7623eb2, type: 3}
+  - sceneName: MainTitle
+    clip: {fileID: 8300000, guid: 0606fcea445e5a33691c07705ac6c849, type: 3}
+  fadeSeconds: 0.5
+--- !u!4 &632329738
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 632329736}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 12.35289, y: -1.50666, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &716467210
 GameObject:
   m_ObjectHideFlags: 0
@@ -1221,7 +1286,7 @@ Camera:
   far clip plane: 1000
   field of view: 60
   orthographic: 1
-  orthographic size: 16.875
+  orthographic size: 16.375
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -2189,3 +2254,4 @@ SceneRoots:
   - {fileID: 1100547345}
   - {fileID: 1009532084}
   - {fileID: 324431838}
+  - {fileID: 632329738}

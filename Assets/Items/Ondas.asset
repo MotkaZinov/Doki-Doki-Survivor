@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WeaponData
   weaponName: Onda
   description: 'Ataque en ondas '
-  icon: {fileID: 0}
+  icon: {fileID: 2353571312451627304, guid: 9212f44e8da1565eda623182f180b9aa, type: 3}
   kind: 3
-  tint: {r: 0.97508305, g: 0, b: 0.97979677, a: 1}
+  tint: {r: 0.14155449, g: 0.98039216, b: 0, a: 1}
   visualPrefab: {fileID: 0}
   damage: 9
   cooldown: 2
@@ -25,6 +25,7 @@ MonoBehaviour:
   speed: 0
   hitRadius: 1
   pierce: 30
+  knockback: 6
   price: 30
   upgradeBaseCost: 8
   damageStep: 0.25

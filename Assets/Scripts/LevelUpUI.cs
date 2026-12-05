@@ -22,6 +22,7 @@ public class MenuOffer
 public class UpgradeOption
 {
     public string title;
+    public Sprite icon;
     public int maxLevel = 5;
     public bool showLevel = true;
     public float costFactor = 1f;                       // multiplica el costo base
@@ -36,7 +37,6 @@ public class UpgradeOption
 /// <summary>
 /// MENU UNICO al subir de nivel: 3 ofertas AL AZAR mezclando armas nuevas, mejoras de armas
 /// y mejoras del personaje. Todo se paga con runas; compras lo que te alcance y pulsas Continuar.
-/// Poner en un objeto SIEMPRE ACTIVO (el Canvas); 'panel' es un hijo desactivado.
 /// </summary>
 public class LevelUpUI : MonoBehaviour
 {
@@ -55,9 +55,26 @@ public class LevelUpUI : MonoBehaviour
     [Tooltip("Costo base en runas de las mejoras del personaje. 0 = gratis. Se multiplica por el nivel siguiente.")]
     [SerializeField] int characterUpgradeBaseCost = 10;
 
+    [Header("Iconos de las mejoras del personaje (opcional)")]
+    [SerializeField] Sprite iconMaxHealth;      // Pelaje grueso
+    [SerializeField] Sprite iconHeal;           // Zanahoria curativa
+    [SerializeField] Sprite iconGlobalDamage;   // Garras de acero
+    [SerializeField] Sprite iconGlobalRange;    // Mirada de aguila
+    [SerializeField] Sprite iconAttackSpeed;    // Ritmo veloz
+    [SerializeField] Sprite iconMoveSpeed;      // Saltos agiles
+
     [Header("Comun")]
     [SerializeField] TMP_Text balanceText;
     [SerializeField] Button continueButton;
+
+    [Header("Sonidos (opcional - elige tus clips)")]
+    [Tooltip("Suena al subir de nivel, cuando se abre el menu")]
+    [SerializeField] AudioClip levelUpSound;
+    [Tooltip("Suena al comprar/elegir una oferta")]
+    [SerializeField] AudioClip chooseSound;
+    [Tooltip("Suena al pulsar Continuar")]
+    [SerializeField] AudioClip continueSound;
+    [Range(0f, 1f)] [SerializeField] float sfxVolume = 0.8f;
 
     GameManager gm;
     WeaponInventory inventory;
@@ -109,14 +126,14 @@ public class LevelUpUI : MonoBehaviour
     {
         pool.Add(new UpgradeOption
         {
-            title = "Pelaje grueso", maxLevel = 5,
+            title = "Pelaje grueso", icon = iconMaxHealth, maxLevel = 5,
             describe = lv => "+20 de vida maxima",
             apply = (p, s) => p.IncreaseMaxHealth(20f)
         });
 
         pool.Add(new UpgradeOption
         {
-            title = "Zanahoria curativa", maxLevel = int.MaxValue, showLevel = false, costFactor = 0.6f,
+            title = "Zanahoria curativa", icon = iconHeal, maxLevel = int.MaxValue, showLevel = false, costFactor = 0.6f,
             describe = lv => "Recupera 30 de vida",
             apply = (p, s) => p.Heal(30f),
             isAvailable = (p, s) => p.CurrentHealth < p.maxHealth
@@ -124,37 +141,38 @@ public class LevelUpUI : MonoBehaviour
 
         pool.Add(new UpgradeOption
         {
-            title = "Garras de acero", maxLevel = 8,
+            title = "Garras de acero", icon = iconGlobalDamage, maxLevel = 8,
             describe = lv => "+15% de dano en TODAS las armas",
             apply = (p, s) => s.damageMultiplier *= 1.15f
         });
 
         pool.Add(new UpgradeOption
         {
-            title = "Mirada de aguila", maxLevel = 5,
+            title = "Mirada de aguila", icon = iconGlobalRange, maxLevel = 5,
             describe = lv => "+12% de rango en TODAS las armas",
             apply = (p, s) => s.rangeMultiplier *= 1.12f
         });
 
         pool.Add(new UpgradeOption
         {
-            title = "Ritmo veloz", maxLevel = 5,
+            title = "Ritmo veloz", icon = iconAttackSpeed, maxLevel = 5,
             describe = lv => "Todas las armas atacan 8% mas rapido",
             apply = (p, s) => s.cooldownMultiplier *= 0.92f
         });
 
         pool.Add(new UpgradeOption
         {
-            title = "Saltos agiles", maxLevel = 5,
+            title = "Saltos agiles", icon = iconMoveSpeed, maxLevel = 5,
             describe = lv => "+10% de velocidad de movimiento",
             apply = (p, s) => p.moveSpeed *= 1.1f
         });
     }
 
-    // ------------------------------------------------------------
-    //  ABRIR / CERRAR
-    // ------------------------------------------------------------
-    void HandleLevelUp(int level) => Open();
+    void HandleLevelUp(int level)
+    {
+        GameSfx.Play(levelUpSound, sfxVolume);
+        Open();
+    }
 
     public void Open()
     {
@@ -173,14 +191,12 @@ public class LevelUpUI : MonoBehaviour
 
     void Close()
     {
+        GameSfx.Play(continueSound, sfxVolume);
         panel.SetActive(false);
         gm.ResumeAfterLevelUp();
     }
 
-    // ------------------------------------------------------------
-    //  GENERAR OFERTAS
-    // ------------------------------------------------------------
-    /// <summary>Saca 'amount' ofertas al azar mezclando armas y mejoras del personaje.</summary>
+   
     List<MenuOffer> PickOffers(int amount)
     {
         var weaponC = inventory != null ? BuildWeaponCandidates() : new List<MenuOffer>();
@@ -293,6 +309,7 @@ public class LevelUpUI : MonoBehaviour
         {
             title = opt.title,
             description = desc,
+            icon = opt.icon,
             cost = Mathf.RoundToInt(characterUpgradeBaseCost * opt.costFactor * levelMult),
             apply = () => { opt.apply(player, stats); opt.CurrentLevel++; }
         };
@@ -311,9 +328,7 @@ public class LevelUpUI : MonoBehaviour
         }
     }
 
-    // ------------------------------------------------------------
-    //  COMPRAR / ACTUALIZAR PANTALLA
-    // ------------------------------------------------------------
+   
     void Buy(int index)
     {
         if (index >= offers.Count) return;
@@ -323,6 +338,7 @@ public class LevelUpUI : MonoBehaviour
 
         o.apply();
         o.purchased = true;
+        GameSfx.Play(chooseSound, sfxVolume);
         Refresh();
     }
 
@@ -356,6 +372,7 @@ public class LevelUpUI : MonoBehaviour
             if (offerIcons != null && i < offerIcons.Length && offerIcons[i] != null)
             {
                 offerIcons[i].sprite = o.icon;
+                offerIcons[i].preserveAspect = true;
                 offerIcons[i].enabled = o.icon != null;
             }
         }

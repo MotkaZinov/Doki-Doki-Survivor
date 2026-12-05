@@ -143,3 +143,9 @@ MonoBehaviour:
   magnetSpeed: 15
   collectDistance: 5
   sortingOffset: 0
+  xpPickupClip: {fileID: 8300000, guid: 0c6cc4120fe74956eb44a1e42aa2a949, type: 3}
+  xpVolume: 0.8
+  coinPickupClip: {fileID: 8300000, guid: 98fd900bae51701a6a84d9b4bf4e8a26, type: 3}
+  coinVolume: 0.8
+  pitchJitter: 0.05
+  minInterval: 0.04
