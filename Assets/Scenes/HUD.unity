@@ -1276,7 +1276,7 @@ Camera:
   far clip plane: 1000
   field of view: 34
   orthographic: 1
-  orthographic size: 16.375
+  orthographic size: 16.875
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -1720,7 +1720,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -93.099976, y: 131.3}
+  m_AnchoredPosition: {x: -93.099915, y: 131.29999}
   m_SizeDelta: {x: -599.869, y: -366.857}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &627194538
@@ -4576,7 +4576,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 282e0d44c9d6efa11961c85ca9ef9c62, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SceneLoader
-  clickSound: {fileID: 0}
+  clickSound: {fileID: 8300000, guid: 63f732f5ea5fe89ebaa0057a02e4f364, type: 3}
   clickVolume: 0.8
 --- !u!4 &1345723884
 Transform:

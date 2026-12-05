@@ -148,8 +148,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 282e0d44c9d6efa11961c85ca9ef9c62, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SceneLoader
-  clickSound: {fileID: 8300000, guid: 17597466842a11c1db8b78a59a3f9f06, type: 3}
-  clickVolume: 0.8
+  clickSound: {fileID: 8300000, guid: 58fc0432bc8bd56279aee23bd4180e43, type: 3}
+  clickVolume: 1
 --- !u!4 &324431838
 Transform:
   m_ObjectHideFlags: 0
@@ -604,6 +604,7 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 1697051569}
   - {fileID: 1592923725}
   m_Father: {fileID: 567401369}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -879,7 +880,6 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 503682475}
-  - {fileID: 1697051569}
   - {fileID: 739608188}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -1201,12 +1201,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bb98d1c22dfc5f471b7b0f504fb89104, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MusicManager
-  defaultMusic: {fileID: 8300000, guid: 0606fcea445e5a33691c07705ac6c849, type: 3}
+  defaultMusic: {fileID: 8300000, guid: d75be908e57417f6b9ece9f08fcc383b, type: 3}
   sceneTracks:
   - sceneName: HUD
-    clip: {fileID: 8300000, guid: 432d5914780960d50809dfcde7623eb2, type: 3}
+    clip: {fileID: 8300000, guid: 8a2b3c6c9965d6329baaa7ad24953377, type: 3}
   - sceneName: MainTitle
-    clip: {fileID: 8300000, guid: 0606fcea445e5a33691c07705ac6c849, type: 3}
+    clip: {fileID: 8300000, guid: d75be908e57417f6b9ece9f08fcc383b, type: 3}
   fadeSeconds: 0.5
 --- !u!4 &632329738
 Transform:
@@ -1286,7 +1286,7 @@ Camera:
   far clip plane: 1000
   field of view: 60
   orthographic: 1
-  orthographic size: 16.375
+  orthographic size: 16.875
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -1806,7 +1806,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1202712239}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 10, y: 10, z: 10}
   m_ConstrainProportionsScale: 1
@@ -1815,7 +1815,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 205.4, y: -34}
+  m_AnchoredPosition: {x: 205.39996, y: -33.999954}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1202712241
@@ -1918,15 +1918,15 @@ Transform:
   m_GameObject: {fileID: 1697051568}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -11062, y: -6197, z: -1013.3333}
-  m_LocalScale: {x: 11.259259, y: 11.259259, z: 11.259259}
+  m_LocalPosition: {x: -11062, y: -6196.9995, z: -1013.33325}
+  m_LocalScale: {x: 11.259258, y: 11.259258, z: 11.259258}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2015281107}
   - {fileID: 1883096424}
   - {fileID: 610292372}
   - {fileID: 1898993977}
-  m_Father: {fileID: 567401369}
+  m_Father: {fileID: 503682475}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1697051570
 MonoBehaviour:
