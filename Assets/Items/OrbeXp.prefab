@@ -26,8 +26,8 @@ Transform:
   m_GameObject: {fileID: 3686544144155105356}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -1.8515799, y: 1.13266, z: 0}
-  m_LocalScale: {x: 0.25, y: 0.25, z: 0.25}
+  m_LocalPosition: {x: 0, y: 0, z: 100}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 1550044350787092692}
@@ -77,12 +77,12 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: -1566140645
+  m_SortingLayer: 1
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0, g: 0.29653868, b: 0.8301887, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -118,9 +118,9 @@ Transform:
   m_GameObject: {fileID: 8610705030740714675}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.38642, y: 0.67434, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 100}
   m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 1033735718645556865}
   m_Father: {fileID: 0}
@@ -138,7 +138,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Pickup
   type: 0
-  amount: 5
-  magnetRadius: 3
-  magnetSpeed: 3
-  collectDistance: 1
+  amount: 1
+  magnetRadius: 9
+  magnetSpeed: 15
+  collectDistance: 5
+  sortingOffset: 0
+  xpPickupClip: {fileID: 8300000, guid: 0c6cc4120fe74956eb44a1e42aa2a949, type: 3}
+  xpVolume: 0.8
+  coinPickupClip: {fileID: 8300000, guid: 98fd900bae51701a6a84d9b4bf4e8a26, type: 3}
+  coinVolume: 0.8
+  pitchJitter: 0.05
+  minInterval: 0.04

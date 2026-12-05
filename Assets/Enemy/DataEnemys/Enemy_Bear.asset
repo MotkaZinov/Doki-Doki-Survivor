@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 81817e5065943fcb3ae708266f301c59, type: 3}
+  m_Name: Enemy_Bear
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyData
+  enemyName: Bear
+  prefab: {fileID: 8692614804389039687, guid: a44b40cb3c9b290d9ada9adf0c50173a, type: 3}
+  maxHealth: 15
+  moveSpeed: 2
+  contactDamage: 15
+  damageCooldown: 0.8
+  knockbackResistance: 0
+  hurtSound: {fileID: 8300000, guid: f2237c6ffb1df7f01afd6f66d3fed050, type: 3}
+  deathSound: {fileID: 8300000, guid: b3b0bdc2a97bb40c5abecb3dfda39ba5, type: 3}
+  sfxVolume: 0.6
+  scoreValue: 15
+  xpOrbPrefab: {fileID: 8053027225127122287, guid: 12358b8995dd7c02aa240ec7fa68b15a, type: 3}
+  xpAmount: 10
+  xpDropChance: 1
+  coinPrefab: {fileID: 7190774421511888765, guid: 8ab23dba3fde79d22a7fcc3bb6d3775f, type: 3}
+  coinAmount: 10
+  coinDropChance: 0.719
+  unlockMinute: 3
+  lastMinute: -1
+  spawnWeight: 1
+  scalesWithDifficulty: 1

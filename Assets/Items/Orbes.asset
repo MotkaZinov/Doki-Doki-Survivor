@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 246cb4cad3e0053fc8fee25f0cd22318, type: 3}
+  m_Name: Orbes
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponData
+  weaponName: Orbes
+  description: Orbes de sangre que giran al rededor de ti!
+  icon: {fileID: 4243337852175698468, guid: 4c4fee4347ca844428b83e1d1d9a447a, type: 3}
+  kind: 2
+  tint: {r: 0, g: 0.24662578, b: 1, a: 1}
+  visualPrefab: {fileID: 4098234600034869031, guid: 23ae0dc7036e2e6c7abeb4b65b93be5c, type: 3}
+  damage: 5
+  cooldown: 1
+  range: 5
+  count: 2
+  speed: 180
+  hitRadius: 1
+  pierce: 24
+  knockback: 6
+  price: 24
+  upgradeBaseCost: 8
+  damageStep: 0.25
+  speedStep: 0.12
+  rangeStep: 0.15
+  maxDamageLevel: 5
+  maxSpeedLevel: 5
+  maxRangeLevel: 4
+  maxCountLevel: 7

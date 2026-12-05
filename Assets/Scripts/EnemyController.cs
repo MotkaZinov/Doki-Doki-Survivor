@@ -13,6 +13,8 @@ using Random = UnityEngine.Random;
 [RequireComponent(typeof(Rigidbody2D))]
 public class EnemyController : MonoBehaviour, IDamageable
 {
+    const float KnockbackDuration = 0.15f;
+
     [SerializeField] protected EnemyData data;
     [SerializeField] protected SpriteRenderer spriteRenderer;
 
@@ -24,6 +26,8 @@ public class EnemyController : MonoBehaviour, IDamageable
     protected Rigidbody2D rb;
     protected Transform target;
     float nextDamageTime;
+    Vector2 knockVelocity;
+    float knockTimer;
 
     /// <summary>La asigna el spawner para devolver el enemigo al pool.</summary>
     public Action<EnemyController> OnReleased;
@@ -50,12 +54,22 @@ public class EnemyController : MonoBehaviour, IDamageable
         CurrentHealth = maxHealth;
         IsDead = false;
         nextDamageTime = 0f;
+        knockTimer = 0f;
         rb.linearVelocity = Vector2.zero;
     }
 
     protected virtual void FixedUpdate()
     {
         if (IsDead || target == null) return;
+
+        // Mientras dura el empuje, manda el empuje (se va frenando solo)
+        if (knockTimer > 0f)
+        {
+            knockTimer -= Time.fixedDeltaTime;
+            rb.linearVelocity = knockVelocity * Mathf.Clamp01(knockTimer / KnockbackDuration);
+            return;
+        }
+
         Move();
     }
 
@@ -75,7 +89,7 @@ public class EnemyController : MonoBehaviour, IDamageable
     // ---------- Ataque por contacto ----------
     protected virtual void OnCollisionStay2D(Collision2D col)
     {
-        if (IsDead || Time.time < nextDamageTime) return;
+        if (IsDead || data == null || target == null || Time.time < nextDamageTime) return;
         if (col.gameObject.TryGetComponent(out PlayerController player))
         {
             OnTouchPlayer(player);
@@ -88,7 +102,37 @@ public class EnemyController : MonoBehaviour, IDamageable
         player.TakeDamage(contactDamage);
     }
 
-    // ---------- Dano y muerte ----------
+    // ---------- Dano, empuje y muerte ----------
+
+    /// <summary>
+    /// Golpe de un arma: muestra el numero de dano, quita vida y empuja al enemigo
+    /// alejandolo de 'sourcePosition'.
+    /// </summary>
+    public virtual void TakeHit(float amount, Vector2 sourcePosition, float knockbackForce)
+    {
+        if (IsDead) return;
+        DamagePopup.Spawn(transform.position, amount);
+        TakeDamage(amount);
+        if (!IsDead)
+        {
+            ApplyKnockback(sourcePosition, knockbackForce);
+            if (data != null) GameSfx.Play(data.hurtSound, data.sfxVolume, 0.1f, 0.06f);
+        }
+    }
+
+    protected virtual void ApplyKnockback(Vector2 sourcePosition, float force)
+    {
+        float resist = data != null ? data.knockbackResistance : 0f;
+        force *= 1f - Mathf.Clamp01(resist);
+        if (force <= 0.01f) return;
+
+        Vector2 dir = (Vector2)transform.position - sourcePosition;
+        if (dir.sqrMagnitude < 0.0001f) dir = Random.insideUnitCircle;
+
+        knockVelocity = dir.normalized * force;
+        knockTimer = KnockbackDuration;
+    }
+
     public virtual void TakeDamage(float amount)
     {
         if (IsDead) return;
@@ -100,6 +144,8 @@ public class EnemyController : MonoBehaviour, IDamageable
     {
         IsDead = true;
         rb.linearVelocity = Vector2.zero;
+        if (data != null)
+            GameSfx.Play(data.deathSound != null ? data.deathSound : data.hurtSound, data.sfxVolume, 0.1f, 0.06f);
         DropRewards();
         if (GameManager.Instance != null) GameManager.Instance.RegisterKill(data);
         OnAnyEnemyDied?.Invoke(this);

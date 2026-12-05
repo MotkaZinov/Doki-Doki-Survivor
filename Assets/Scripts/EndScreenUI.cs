@@ -1,11 +1,11 @@
+using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 /// <summary>
-/// Pantalla de resultados (run completada o muerte).
-/// Aqui es donde luego se envian los datos a la nube.
+/// Pantalla de resultados (run completada o muerte). Guarda la partida en la nube.
 /// Poner en un objeto siempre activo; 'panel' es un hijo desactivado.
 /// </summary>
 public class EndScreenUI : MonoBehaviour
@@ -14,7 +14,9 @@ public class EndScreenUI : MonoBehaviour
     [SerializeField] TMP_Text titleText;
     [SerializeField] TMP_Text statsText;
     [SerializeField] Button restartButton;
-    [SerializeField] string playerAlias = "Jugador"; // luego vendra del login
+    [SerializeField] Button menuButton;    
+    [Tooltip("Opcional: texto pequeno que dice 'Guardando...' / 'Guardado' / error")]
+    [SerializeField] TMP_Text saveStatusText;
 
     void Awake() => panel.SetActive(false);
 
@@ -35,9 +37,35 @@ public class EndScreenUI : MonoBehaviour
             $"Nivel: {s.level}\n" +
             $"Tiempo: {Mathf.FloorToInt(s.durationSeconds / 60)}:{Mathf.FloorToInt(s.durationSeconds % 60):00}";
         panel.SetActive(true);
+        StartCoroutine(Save(s));
+    }
 
-        // TODO: enviar a la nube con UnityWebRequest. Por ahora solo lo vemos en consola.
-        Debug.Log("JSON para la API: " + s.ToCloudJson(playerAlias));
+    IEnumerator Save(RunStats s)
+    {
+        if (!PlayerSession.IsLoggedIn)
+        {
+            SetStatus("Sin sesion: la puntuacion no se guardo.");
+            yield break;
+        }
+
+        restartButton.interactable = false;
+        if (menuButton != null) menuButton.interactable = false;        
+        SetStatus("Guardando puntuacion...");
+
+        ApiResponse result = null;
+        yield return ApiClient.SubmitRun(s, r => result = r);
+
+        SetStatus(result != null && result.ok
+            ? "Puntuacion guardada."
+            : "No se pudo guardar: " + (result != null ? result.error : "error desconocido"));
+        restartButton.interactable = true;
+        if (menuButton != null) menuButton.interactable = true;        
+    }
+
+    void SetStatus(string text)
+    {
+        if (saveStatusText != null) saveStatusText.text = text;
+        else Debug.Log(text);
     }
 
     void Restart()

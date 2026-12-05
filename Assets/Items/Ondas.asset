@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 246cb4cad3e0053fc8fee25f0cd22318, type: 3}
+  m_Name: Ondas
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponData
+  weaponName: Onda
+  description: 'Ataque en ondas '
+  icon: {fileID: 2353571312451627304, guid: 9212f44e8da1565eda623182f180b9aa, type: 3}
+  kind: 3
+  tint: {r: 0.14155449, g: 0.98039216, b: 0, a: 1}
+  visualPrefab: {fileID: 0}
+  damage: 9
+  cooldown: 2
+  range: 8
+  count: 1
+  speed: 0
+  hitRadius: 1
+  pierce: 30
+  knockback: 6
+  price: 30
+  upgradeBaseCost: 8
+  damageStep: 0.25
+  speedStep: 0.12
+  rangeStep: 0.15
+  maxDamageLevel: 5
+  maxSpeedLevel: 5
+  maxRangeLevel: 4
+  maxCountLevel: 4

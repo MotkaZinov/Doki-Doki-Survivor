@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 246cb4cad3e0053fc8fee25f0cd22318, type: 3}
+  m_Name: Boomerang
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponData
+  weaponName: Boomerang
+  description: Bumerang que va y vuelve a ti!
+  icon: {fileID: 5718304784226621280, guid: c02304736ed5e3af2882bab489a02093, type: 3}
+  kind: 4
+  tint: {r: 1, g: 1, b: 1, a: 1}
+  visualPrefab: {fileID: 382640217288436642, guid: d8d8bed2fd3aa1ea2a6313a5b6b2b825, type: 3}
+  damage: 10
+  cooldown: 2.4
+  range: 10
+  count: 1
+  speed: 15
+  hitRadius: 0.38
+  pierce: 35
+  knockback: 6
+  price: 35
+  upgradeBaseCost: 8
+  damageStep: 0.25
+  speedStep: 0.12
+  rangeStep: 0.15
+  maxDamageLevel: 5
+  maxSpeedLevel: 5
+  maxRangeLevel: 4
+  maxCountLevel: 5

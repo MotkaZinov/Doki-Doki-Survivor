@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 246cb4cad3e0053fc8fee25f0cd22318, type: 3}
+  m_Name: Hacha
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponData
+  weaponName: hacha
+  description: Lanza hachas a tus enemigos!!!
+  icon: {fileID: -5825250732961213246, guid: 081477635a0a3ddeea1613e1609d918b, type: 3}
+  kind: 5
+  tint: {r: 1, g: 0.7094675, b: 0, a: 1}
+  visualPrefab: {fileID: 7914088567702988165, guid: 0817a11089dd2191b9c7f362f3c95c9a, type: 3}
+  damage: 10
+  cooldown: 1.8
+  range: 1
+  count: 2
+  speed: 15
+  hitRadius: 2
+  pierce: 40
+  knockback: 20
+  price: 45
+  upgradeBaseCost: 8
+  damageStep: 0.25
+  speedStep: 0.12
+  rangeStep: 0.15
+  maxDamageLevel: 5
+  maxSpeedLevel: 5
+  maxRangeLevel: 6
+  maxCountLevel: 7
