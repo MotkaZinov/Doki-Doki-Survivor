@@ -13,7 +13,6 @@ public class BossSpawn
     [HideInInspector] public bool spawned;
 }
 
-
 public class EnemySpawner : MonoBehaviour
 {
     [SerializeField] Difficulty difficulty;
@@ -148,12 +147,33 @@ public class EnemySpawner : MonoBehaviour
                 e.OnReleased = x => newPool.Release(x);
                 return e;
             },
-            actionOnGet: e => { e.gameObject.SetActive(true); activeCount++; },
-            actionOnRelease: e => { e.gameObject.SetActive(false); activeCount--; },
-            actionOnDestroy: e => Destroy(e.gameObject),
+            actionOnGet: e =>
+            {
+                if (e == null) return;
+                e.gameObject.SetActive(true);
+                activeCount++;
+            },
+            actionOnRelease: e =>
+            {
+                if (e == null) return;
+                e.gameObject.SetActive(false);
+                activeCount = Mathf.Max(0, activeCount - 1);
+            },
+            actionOnDestroy: e =>
+            {
+                if (e != null && e.gameObject != null)
+                    Destroy(e.gameObject);
+            },
             collectionCheck: false, defaultCapacity: 50, maxSize: 500);
 
         pools[data] = newPool;
         return newPool;
+    }
+
+    void OnDestroy()
+    {
+        foreach (var pool in pools.Values)
+            pool.Clear();
+        pools.Clear();
     }
 }

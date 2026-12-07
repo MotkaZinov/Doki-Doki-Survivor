@@ -153,7 +153,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: c08d68ab9d5ef1f848f561738323b22d
+    spriteID: bed347d54a9cf4cae9a2b9331f8d6dbd
     internalID: -836750807
     vertices: []
     indices: 
@@ -167,7 +167,7 @@ TextureImporter:
       - key: SpriteEditor.SliceSettings
         value: '{"sliceOnImport":true,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      CharacterFront_0: 167139705
+      CharacterFront_0: -1856384660
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
