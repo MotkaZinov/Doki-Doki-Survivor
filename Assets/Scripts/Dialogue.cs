@@ -84,6 +84,9 @@ public class IntroDialogue : MonoBehaviour
 
             // 3) Espera un clic en cualquier parte para pasar al siguiente dialogo
             while (!ClickedThisFrame()) yield return null;
+
+            // 4) Espera un frame para que ESTE clic no complete el texto siguiente
+            yield return null;   // <-- CORRECCION
         }
 
         dialoguePanel.SetActive(false);
