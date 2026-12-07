@@ -53,7 +53,7 @@ public class PlayerController : MonoBehaviour, IDamageable
         {
             LastMoveDir = input.normalized;
             if (spriteRenderer != null && Mathf.Abs(input.x) > 0.01f)
-                spriteRenderer.flipX = input.x < 0f;
+                spriteRenderer.flipX = input.x > 0f;
         }
     }
 
