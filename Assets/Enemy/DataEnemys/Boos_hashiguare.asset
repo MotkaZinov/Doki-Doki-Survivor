@@ -13,13 +13,13 @@ MonoBehaviour:
   m_Name: Boos_hashiguare
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
   enemyName: hashiware
-  prefab: {fileID: 3003394887810634460, guid: af248d3be0adf7ab2b4fe82ac70d57bc, type: 3}
-  maxHealth: 300
-  moveSpeed: 1.5
+  prefab: {fileID: -819149913084875871, guid: af248d3be0adf7ab2b4fe82ac70d57bc, type: 3}
+  maxHealth: 400
+  moveSpeed: 2.5
   contactDamage: 46
   damageCooldown: 0.8
   knockbackResistance: 0.062
-  hurtSound: {fileID: 0}
+  hurtSound: {fileID: 8300000, guid: 197d7fe4a9347f3d4b446d05ec3e85b4, type: 3}
   deathSound: {fileID: 0}
   sfxVolume: 0.6
   scoreValue: 190
@@ -29,7 +29,7 @@ MonoBehaviour:
   coinPrefab: {fileID: 7190774421511888765, guid: 8ab23dba3fde79d22a7fcc3bb6d3775f, type: 3}
   coinAmount: 200
   coinDropChance: 1
-  unlockMinute: 3
+  unlockMinute: 0
   lastMinute: -1
   spawnWeight: 1
   scalesWithDifficulty: 0

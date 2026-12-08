@@ -112,16 +112,16 @@ MonoBehaviour:
   distanceTolerance: 4.52
   retreatSpeedFactor: 0.6
   strafeSwitchSeconds: 2.5
-  shootInterval: 2
+  shootInterval: 3
   shootRange: 15
   projectilesPerShot: 3
   spreadAngle: 18
   projectileSpeed: 5
-  projectileDamage: 8
+  projectileDamage: 14
   projectileRadius: 1
   acidColor: {r: 0.55, g: 0.88, b: 0.29, a: 1}
   projectilePrefab: {fileID: 2084678290058930668, guid: 442de98afaef1e643a206133756021aa, type: 3}
-  enrageBelowHealth: 0.5
+  enrageBelowHealth: 0.667
   enrageIntervalMultiplier: 0.65
   enrageExtraProjectiles: 2
 --- !u!212 &5125864218380351731 stripped
