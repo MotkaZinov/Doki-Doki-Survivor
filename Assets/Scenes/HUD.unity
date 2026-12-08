@@ -2192,7 +2192,7 @@ MonoBehaviour:
   titleText: {fileID: 2111182553}
   statsText: {fileID: 265850939}
   restartButton: {fileID: 2115156219}
-  menuButton: {fileID: 1651058863}
+  restartButtonText: {fileID: 0}
   saveStatusText: {fileID: 0}
 --- !u!114 &743138297
 MonoBehaviour:
@@ -3198,6 +3198,7 @@ MonoBehaviour:
   player: {fileID: 270535866}
   runDurationSeconds: 300
   runNumber: 1
+  forceRunNumber: 0
   baseXpToLevel: 5
   xpGrowth: 1.3
 --- !u!4 &1020574163

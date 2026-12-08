@@ -13,7 +13,12 @@ public class BossSpawn
     [HideInInspector] public bool spawned;
 }
 
-
+/// <summary>
+/// Spawner estilo Vampire Survivors: aparecen en un anillo fuera de camara,
+/// con tasa y stats segun Difficulty. Usa object pooling.
+/// Los JEFES salen segun el nivel que se esta jugando (asset RunPlan).
+/// Si no existe el RunPlan, usa la lista manual 'Bosses' de abajo.
+/// </summary>
 public class EnemySpawner : MonoBehaviour
 {
     [SerializeField] Difficulty difficulty;
@@ -21,20 +26,20 @@ public class EnemySpawner : MonoBehaviour
     [SerializeField] Camera cam;
     [SerializeField] float spawnPadding = 2f;
 
-    [Header("Jefes")]
+    [Header("Jefes (modo manual: solo se usa si NO hay RunPlan)")]
     [SerializeField] List<BossSpawn> bosses = new List<BossSpawn>();
 
     /// <summary>Se lanza cuando aparece un jefe (por si quieres mostrar un aviso).</summary>
     public event Action<EnemyData> OnBossSpawned;
 
     readonly Dictionary<EnemyData, ObjectPool<EnemyController>> pools = new Dictionary<EnemyData, ObjectPool<EnemyController>>();
+    readonly List<BossSpawn> activeBosses = new List<BossSpawn>();
     int activeCount;
     float accumulator;
 
     void Awake()
     {
         if (cam == null) cam = Camera.main;
-        foreach (var b in bosses) b.spawned = false;
     }
 
     void Start()
@@ -50,7 +55,31 @@ public class EnemySpawner : MonoBehaviour
         {
             Debug.LogError("EnemySpawner desactivado. " + problem, this);
             enabled = false;
+            return;
         }
+
+        BuildBossList();
+    }
+
+    // Copia los jefes del nivel actual a una lista de trabajo (para no modificar el asset RunPlan)
+    void BuildBossList()
+    {
+        activeBosses.Clear();
+        var gm = GameManager.Instance;
+        var plan = RunPlan.Instance;
+
+        IEnumerable<BossSpawn> source = bosses;
+        if (plan != null)
+        {
+            var def = plan.Get(gm.RunNumber);
+            source = def != null ? def.bosses : new List<BossSpawn>();
+        }
+
+        foreach (var b in source)
+            if (b != null && b.boss != null)
+                activeBosses.Add(new BossSpawn { boss = b.boss, spawnMinute = b.spawnMinute });
+
+        Debug.Log($"[Spawner] Nivel {gm.RunNumber}: {activeBosses.Count} jefe(s) programado(s).");
     }
 
     void Update()
@@ -70,9 +99,9 @@ public class EnemySpawner : MonoBehaviour
 
     void CheckBosses(float minute)
     {
-        foreach (var b in bosses)
+        foreach (var b in activeBosses)
         {
-            if (b.spawned || b.boss == null || minute < b.spawnMinute) continue;
+            if (b.spawned || minute < b.spawnMinute) continue;
             b.spawned = true;
             SpawnEnemy(b.boss);
             OnBossSpawned?.Invoke(b.boss);

@@ -54,9 +54,21 @@ public class LoginUI : MonoBehaviour
         if (result != null && result.ok)
         {
             PlayerSession.Set(nombre, password);
+            PlayerSession.SetProgress(result.run_actual, result.completado);
             SetStatus("Bienvenido, " + nombre + "!");
             onLoggedIn?.Invoke();
-            if (!string.IsNullOrEmpty(sceneToLoad)) SceneManager.LoadScene(sceneToLoad);
+            if (!string.IsNullOrEmpty(sceneToLoad))
+            {
+                if (Application.CanStreamedLevelBeLoaded(sceneToLoad))
+                {
+                    SceneManager.LoadScene(sceneToLoad);
+                }
+                else
+                {
+                    Debug.LogError($"LoginUI: la escena '{sceneToLoad}' no existe o no esta en Build Profiles > Scene List.", this);
+                    SetStatus($"No se encontro la escena '{sceneToLoad}'.");
+                }
+            }
         }
         else
         {
