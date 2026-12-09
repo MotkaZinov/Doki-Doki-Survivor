@@ -10,8 +10,9 @@ public class RunStats
     public int score;          // puntuacion (ranking)
     public int coins;          // runas RECOLECTADAS en total (lo que se guarda en la nube)
     public int enemiesKilled;
-    public int level = 1;      // nivel alcanzado dentro de la run (por XP)
-    public int runNumber = 1;
+    public int level = 1;      // nivel alcanzado por Usagi dentro de la run (por XP)
+    public int runNumber = 1;  // nivel del juego (1, 2, 3...)
+    public bool survived;      // true = sobrevivio hasta el final del tiempo
     public float durationSeconds;
 
     [Serializable]
@@ -39,6 +40,7 @@ public class RunStats
 /// Controla estado, timer de la run, puntuacion, runas y XP/nivel.
 /// - Stats.coins = runas recolectadas en total (se envia a la nube).
 /// - CoinBalance = runas disponibles para gastar en la tienda.
+/// - RunNumber = nivel del juego que se esta jugando (sale del progreso guardado del jugador).
 /// </summary>
 public class GameManager : MonoBehaviour
 {
@@ -49,7 +51,10 @@ public class GameManager : MonoBehaviour
 
     [Header("Run")]
     [SerializeField] float runDurationSeconds = 300f; // 5 min
+    [Tooltip("Nivel a jugar cuando NO hay sesion iniciada (pruebas)")]
     [SerializeField] int runNumber = 1;
+    [Tooltip("SOLO EN EL EDITOR, para pruebas: fuerza el nivel (1, 2, 3...). 0 = usar el progreso real del jugador")]
+    [SerializeField] int forceRunNumber = 0;
 
     [Header("Nivel dentro de la run")]
     [SerializeField] int baseXpToLevel = 5;
@@ -58,6 +63,7 @@ public class GameManager : MonoBehaviour
     public GameState State { get; private set; } = GameState.Playing;
     public PlayerController Player => player;
     public RunStats Stats { get; } = new RunStats();
+    public int RunNumber { get; private set; } = 1;
     public float Elapsed { get; private set; }
     public float Remaining => Mathf.Max(0f, runDurationSeconds - Elapsed);
     public float NormalizedTime => Mathf.Clamp01(Elapsed / runDurationSeconds);
@@ -69,7 +75,7 @@ public class GameManager : MonoBehaviour
     public event Action<int, int> OnXpChanged;   // (xp, necesaria)
     public event Action<int> OnCoinsChanged;     // saldo disponible
     public event Action<int> OnScoreChanged;
-    public event Action<int> OnLevelUp;          // abre la tienda y luego el panel de mejoras
+    public event Action<int> OnLevelUp;          // abre el menu de mejoras
     public event Action<RunStats> OnRunFinished;
     public event Action<RunStats> OnGameOver;
 
@@ -78,7 +84,19 @@ public class GameManager : MonoBehaviour
         Instance = this;
         Time.timeScale = 1f;
         XpToNext = baseXpToLevel;
-        Stats.runNumber = runNumber;
+        RunNumber = ResolveRunNumber();
+        Stats.runNumber = RunNumber;
+    }
+
+    int ResolveRunNumber()
+    {
+        int run = PlayerSession.IsLoggedIn ? PlayerSession.RunActual : runNumber;
+#if UNITY_EDITOR
+        if (forceRunNumber > 0) run = forceRunNumber;
+#endif
+        var plan = RunPlan.Instance;
+        int max = plan != null ? plan.playableRuns : int.MaxValue;
+        return Mathf.Clamp(run, 1, max);
     }
 
     void Start()
@@ -138,7 +156,7 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    /// <summary>Se llama cuando el jugador termina con la tienda y el panel de mejoras.</summary>
+    /// <summary>Se llama cuando el jugador termina con el menu de mejoras.</summary>
     public void ResumeAfterLevelUp()
     {
         if (State != GameState.LevelUp) return;
@@ -156,6 +174,7 @@ public class GameManager : MonoBehaviour
     void FinishRun()
     {
         State = GameState.Finished;
+        Stats.survived = true;
         Stats.durationSeconds = Elapsed;
         Time.timeScale = 0f;
         OnRunFinished?.Invoke(Stats);
@@ -164,6 +183,7 @@ public class GameManager : MonoBehaviour
     void HandlePlayerDied()
     {
         State = GameState.GameOver;
+        Stats.survived = false;
         Stats.durationSeconds = Elapsed;
         Time.timeScale = 0f;
         OnGameOver?.Invoke(Stats);

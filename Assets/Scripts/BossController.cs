@@ -1,5 +1,14 @@
 using UnityEngine;
 
+/// <summary>
+/// Jefe: se mantiene a cierta distancia de Usagi (acercandose, alejandose o rodeandolo)
+/// y le dispara bolitas de acido. Esta pensado para poder alcanzarlo: al retroceder va
+/// mas lento que el jugador.
+///
+/// Prefab del jefe: el mismo de un enemigo, pero reemplazando el componente EnemyController
+/// por BossController. Sus estadisticas (vida, velocidad, dano de contacto, recompensas)
+/// siguen viniendo de su EnemyData.
+/// </summary>
 public class BossController : EnemyController
 {
     [Header("Distancia al jugador")]
@@ -35,7 +44,9 @@ public class BossController : EnemyController
     float strafeTimer;
     float strafeSign = 1f;
 
-    bool Enraged => maxHealth > 0f && CurrentHealth / maxHealth <= enrageBelowHealth;
+    protected bool Enraged => maxHealth > 0f && CurrentHealth / maxHealth <= enrageBelowHealth;
+    protected int CurrentProjectileCount => projectilesPerShot + (Enraged ? enrageExtraProjectiles : 0);
+    protected float SpreadAngle => spreadAngle;
     float CurrentInterval => Enraged ? shootInterval * enrageIntervalMultiplier : shootInterval;
 
     public override void Initialize(EnemyData enemyData, Transform player, float healthMult, float damageMult)
@@ -100,7 +111,7 @@ public class BossController : EnemyController
         shootTimer = CurrentInterval;
     }
 
-    void Shoot()
+    protected virtual void Shoot()
     {
         Vector2 origin = transform.position;
         Vector2 dir = ((Vector2)target.position - origin).normalized;

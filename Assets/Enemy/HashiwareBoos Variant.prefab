@@ -1,0 +1,117 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &8367362381772678658
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 348308185366032874, guid: 1a4762d8f99197ac4a264bdbc0d41fb7, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -12.156902
+      objectReference: {fileID: 0}
+    - target: {fileID: 348308185366032874, guid: 1a4762d8f99197ac4a264bdbc0d41fb7, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.030164
+      objectReference: {fileID: 0}
+    - target: {fileID: 348308185366032874, guid: 1a4762d8f99197ac4a264bdbc0d41fb7, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 348308185366032874, guid: 1a4762d8f99197ac4a264bdbc0d41fb7, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 348308185366032874, guid: 1a4762d8f99197ac4a264bdbc0d41fb7, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 348308185366032874, guid: 1a4762d8f99197ac4a264bdbc0d41fb7, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 348308185366032874, guid: 1a4762d8f99197ac4a264bdbc0d41fb7, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 348308185366032874, guid: 1a4762d8f99197ac4a264bdbc0d41fb7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 348308185366032874, guid: 1a4762d8f99197ac4a264bdbc0d41fb7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 348308185366032874, guid: 1a4762d8f99197ac4a264bdbc0d41fb7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1632336642282478319, guid: 1a4762d8f99197ac4a264bdbc0d41fb7, type: 3}
+      propertyPath: m_Name
+      value: HashiwareBoos Variant
+      objectReference: {fileID: 0}
+    - target: {fileID: 5125864218380351731, guid: 1a4762d8f99197ac4a264bdbc0d41fb7, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 3619943284807419792, guid: bf254220ea3fdfbd3b39c027f1d45b3a, type: 3}
+    m_RemovedComponents:
+    - {fileID: 6751147070853985502, guid: 1a4762d8f99197ac4a264bdbc0d41fb7, type: 3}
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1632336642282478319, guid: 1a4762d8f99197ac4a264bdbc0d41fb7, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -819149913084875871}
+  m_SourcePrefab: {fileID: 100100000, guid: 1a4762d8f99197ac4a264bdbc0d41fb7, type: 3}
+--- !u!1 &7113979071320505581 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1632336642282478319, guid: 1a4762d8f99197ac4a264bdbc0d41fb7, type: 3}
+  m_PrefabInstance: {fileID: 8367362381772678658}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &-819149913084875871
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7113979071320505581}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 887bb797b25091bd8b63e6c8e63a61a3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WebBossController
+  data: {fileID: 0}
+  spriteRenderer: {fileID: 0}
+  preferredDistance: 20
+  distanceTolerance: 6
+  retreatSpeedFactor: 0.6
+  strafeSwitchSeconds: 2.5
+  shootInterval: 3
+  shootRange: 25
+  projectilesPerShot: 1
+  spreadAngle: 0
+  projectileSpeed: 8
+  projectileDamage: 15
+  projectileRadius: 1
+  acidColor: {r: 0.55, g: 0.88, b: 0.29, a: 1}
+  projectilePrefab: {fileID: 0}
+  enrageBelowHealth: 0.5
+  enrageIntervalMultiplier: 0.65
+  enrageExtraProjectiles: 4
+  web:
+    projectileSpeed: 8
+    projectileRadius: 1.4
+    directHitDamage: 20
+    slowFactor: 0.7
+    slowSecondsOnHit: 2.5
+    groundRadius: 1.6
+    groundSeconds: 6
+    maxPatches: 10
+    groundSortingOffset: 1
+    webColor: {r: 0.93, g: 0.96, b: 1, a: 1}
+    projectileSprite: {fileID: 0}
+    groundSprite: {fileID: 0}
+    projectilePrefab: {fileID: 0}
+    groundPrefab: {fileID: 0}

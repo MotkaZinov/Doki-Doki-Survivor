@@ -12,6 +12,8 @@ public class ApiResponse
     public int idjugadores;
     public string nombre;
     public int idpartida;
+    public int run_actual;     // nivel que le toca jugar
+    public bool completado;    // ya termino el juego
 }
 
 [Serializable]
@@ -86,6 +88,8 @@ public static class ApiClient
         public int enemigos;
         public int run;
         public int runas;
+        public bool superada;
+        public bool ultima;
     }
 
     // ---------- Metodos publicos ----------
@@ -101,7 +105,7 @@ public static class ApiClient
         yield return Request("POST", "/login", json, (reached, body) => done(ParseResponse(reached, body)));
     }
 
-    public static IEnumerator SubmitRun(RunStats s, Action<ApiResponse> done)
+    public static IEnumerator SubmitRun(RunStats s, bool ultima, Action<ApiResponse> done)
     {
         string json = JsonUtility.ToJson(new RunPayload
         {
@@ -111,7 +115,9 @@ public static class ApiClient
             nivel = s.level,
             enemigos = s.enemiesKilled,
             run = s.runNumber,
-            runas = s.coins
+            runas = s.coins,
+            superada = s.survived,
+            ultima = ultima
         });
         yield return Request("POST", "/scores", json, (reached, body) => done(ParseResponse(reached, body)));
     }
@@ -145,6 +151,12 @@ public static class ApiClient
             if (r.ranking == null) r.ranking = new RankRow[0];
             done(r);
         });
+    }
+
+    public static IEnumerator ResetProgress(Action<ApiResponse> done)
+    {
+        string json = JsonUtility.ToJson(new Credentials { nombre = PlayerSession.Nombre, password = PlayerSession.Password });
+        yield return Request("POST", "/progress/reset", json, (reached, body) => done(ParseResponse(reached, body)));
     }
 
     // ---------- Internos ----------

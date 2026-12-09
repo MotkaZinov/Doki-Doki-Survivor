@@ -49,6 +49,7 @@ public static class RuntimeSprites
 {
     static Sprite circle;
     static Sprite square;
+    static Sprite web;
 
     public static Sprite Circle
     {
@@ -70,6 +71,40 @@ public static class RuntimeSprites
                 circle = Sprite.Create(tex, new Rect(0, 0, s, s), new Vector2(0.5f, 0.5f), s);
             }
             return circle;
+        }
+    }
+
+    /// <summary>Telarana: anillos y lineas radiales (se tine con el color del SpriteRenderer).</summary>
+    public static Sprite Web
+    {
+        get
+        {
+            if (web == null)
+            {
+                int s = 64;
+                var tex = new Texture2D(s, s, TextureFormat.RGBA32, false);
+                tex.filterMode = FilterMode.Point;
+                float c = (s - 1) / 2f;
+                float seg = Mathf.PI / 4f;                      // 8 lineas radiales
+                for (int y = 0; y < s; y++)
+                    for (int x = 0; x < s; x++)
+                    {
+                        float dx = x - c, dy = y - c;
+                        float r = Mathf.Sqrt(dx * dx + dy * dy);
+                        bool on = false;
+                        if (r <= 31f)
+                        {
+                            if (Mathf.Abs(r - 10f) < 0.9f || Mathf.Abs(r - 20f) < 0.9f || Mathf.Abs(r - 30f) < 0.9f) on = true;
+                            float ang = Mathf.Atan2(dy, dx);
+                            float m = Mathf.Abs(Mathf.Repeat(ang + seg / 2f, seg) - seg / 2f);  // distancia a la linea mas cercana
+                            if (m * r < 0.9f) on = true;
+                        }
+                        tex.SetPixel(x, y, on ? Color.white : new Color(1, 1, 1, 0));
+                    }
+                tex.Apply();
+                web = Sprite.Create(tex, new Rect(0, 0, s, s), new Vector2(0.5f, 0.5f), s);
+            }
+            return web;
         }
     }
 

@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 1861419143924016206}
   - component: {fileID: 4778900616274018867}
   - component: {fileID: 4628065482813418708}
-  - component: {fileID: 7949345738224124215}
+  - component: {fileID: 1098052838085471513}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -115,7 +115,7 @@ MonoBehaviour:
   moveSpeed: 4
   invulnerabilitySeconds: 0.3
   spriteRenderer: {fileID: 0}
---- !u!114 &7949345738224124215
+--- !u!114 &1098052838085471513
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -124,21 +124,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 4713408744572513600}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: eecb84bcfce55f720bdb12efdf3a82db, type: 3}
+  m_Script: {fileID: 11500000, guid: 83f2783efe70f62809ce41e499f9870b, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerAttack
-  damage: 5
-  cooldown: 0.8
-  reach: 3
-  hitRadius: 2.5
-  directions: 2
-  attacksPerCycle: 1
-  burstDelay: 0.12
-  enemyLayer:
-    serializedVersion: 2
-    m_Bits: 64
-  slashVfxPrefab: {fileID: 0}
-  vfxLifetime: 0.2
+  m_EditorClassIdentifier: Assembly-CSharp::MovementAnimator
 --- !u!1 &5349873061221512491
 GameObject:
   m_ObjectHideFlags: 0
@@ -149,6 +137,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3190391391182382167}
   - component: {fileID: 2551959814718041029}
+  - component: {fileID: 7070510022800112514}
   m_Layer: 0
   m_Name: Triangle
   m_TagString: Untagged
@@ -231,3 +220,25 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!95 &7070510022800112514
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5349873061221512491}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: e4d507125827c2056936897fb3acdfec, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
