@@ -67,5 +67,5 @@
         "*.sln": "*.csproj",
         "*.slnx": "*.csproj"
     },
-    "dotnet.defaultSolution": "Doki-Doki-Survivor.slnx"
+    "dotnet.defaultSolution": "Doki-Doki Survivor.slnx"
 }
