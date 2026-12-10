@@ -10,11 +10,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 348308185366032874, guid: 1a4762d8f99197ac4a264bdbc0d41fb7, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -12.156902
+      value: 7.5943594
       objectReference: {fileID: 0}
     - target: {fileID: 348308185366032874, guid: 1a4762d8f99197ac4a264bdbc0d41fb7, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.030164
+      value: -13.831999
       objectReference: {fileID: 0}
     - target: {fileID: 348308185366032874, guid: 1a4762d8f99197ac4a264bdbc0d41fb7, type: 3}
       propertyPath: m_LocalPosition.z
@@ -82,13 +82,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 887bb797b25091bd8b63e6c8e63a61a3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WebBossController
-  data: {fileID: 0}
+  data: {fileID: 11400000, guid: f4d5d827368ea737b94f83fed2efe9b2, type: 2}
   spriteRenderer: {fileID: 0}
   preferredDistance: 20
   distanceTolerance: 6
-  retreatSpeedFactor: 0.6
+  retreatSpeedFactor: 0.948
   strafeSwitchSeconds: 2.5
-  shootInterval: 3
+  shootInterval: 2
   shootRange: 25
   projectilesPerShot: 1
   spreadAngle: 0
@@ -101,10 +101,10 @@ MonoBehaviour:
   enrageIntervalMultiplier: 0.65
   enrageExtraProjectiles: 4
   web:
-    projectileSpeed: 8
+    projectileSpeed: 6
     projectileRadius: 1.4
-    directHitDamage: 20
-    slowFactor: 0.7
+    directHitDamage: 15
+    slowFactor: 0.304
     slowSecondsOnHit: 2.5
     groundRadius: 1.6
     groundSeconds: 6

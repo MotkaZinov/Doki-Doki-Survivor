@@ -14,22 +14,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
   enemyName: fox
   prefab: {fileID: 523837021279100010, guid: 18fcebb22e03512a589d642667c67175, type: 3}
-  maxHealth: 10
-  moveSpeed: 2
+  maxHealth: 15
+  moveSpeed: 3
   contactDamage: 5
   damageCooldown: 0.8
   knockbackResistance: 0
-  hurtSound: {fileID: 8300000, guid: f2237c6ffb1df7f01afd6f66d3fed050, type: 3}
-  deathSound: {fileID: 8300000, guid: b3b0bdc2a97bb40c5abecb3dfda39ba5, type: 3}
+  hurtSound: {fileID: 8300000, guid: 1b7b4273db6efcb75abf88164b852927, type: 3}
+  deathSound: {fileID: 8300000, guid: 4b2e39eeaa67b2cd784699b5ac0e6c8c, type: 3}
   sfxVolume: 0.6
   scoreValue: 10
   xpOrbPrefab: {fileID: 8053027225127122287, guid: 12358b8995dd7c02aa240ec7fa68b15a, type: 3}
-  xpAmount: 4
-  xpDropChance: 0.825
+  xpAmount: 15
+  xpDropChance: 0.728
   coinPrefab: {fileID: 7190774421511888765, guid: 8ab23dba3fde79d22a7fcc3bb6d3775f, type: 3}
-  coinAmount: 5
-  coinDropChance: 0.45
-  unlockMinute: 1.5
+  coinAmount: 2
+  coinDropChance: 0.511
+  unlockMinute: 2
   lastMinute: -1
-  spawnWeight: 1
+  spawnWeight: 3
   scalesWithDifficulty: 1

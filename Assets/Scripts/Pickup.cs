@@ -1,8 +1,12 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public enum PickupType { Xp, Coin }
 
-
+/// <summary>
+/// Orbe de experiencia o moneda. Se atrae hacia el jugador al acercarse.
+/// No necesita collider.
+/// </summary>
 public class Pickup : MonoBehaviour
 {
     public PickupType type = PickupType.Xp;
@@ -13,15 +17,29 @@ public class Pickup : MonoBehaviour
     [Tooltip("Orden de dibujado respecto al jugador (0 = igual, -1 = justo debajo)")]
     [SerializeField] int sortingOffset = 0;
 
-    [Header("Sonidos SFX (respetan el volumen de efectos)")]
-    [SerializeField] AudioClip xpPickupClip;
-    [Range(0f, 1f)] [SerializeField] float xpVolume = 0.8f;
-    [SerializeField] AudioClip coinPickupClip;
-    [Range(0f, 1f)] [SerializeField] float coinVolume = 0.8f;
-    [Tooltip("Variacion ligera de pitch para que no suene repetitivo al recoger muchos")]
-    [SerializeField] float pitchJitter = 0.05f;
-    [Tooltip("Tiempo minimo entre sonidos del mismo pickup para evitar saturacion")]
-    [SerializeField] float minInterval = 0.04f;
+    [Header("Limites en escena (rendimiento)")]
+    [Tooltip("Maximo de orbes de XP activos a la vez; si se pasa, se fusionan en el mas viejo")]
+    [SerializeField] int maxXpPickups = 180;
+    [Tooltip("Maximo de monedas/runas activas a la vez; si se pasa, se fusionan en el mas viejo")]
+    [SerializeField] int maxCoinPickups = 80;
+
+    static readonly List<Pickup> all = new List<Pickup>();
+
+    void OnEnable()
+    {
+        all.Add(this);
+        EnforceTypeLimit();
+    }
+
+    void OnDisable() => all.Remove(this);
+
+    /// <summary>Borra todos los orbes y runas que hay en el suelo.</summary>
+    public static void ClearAll()
+    {
+        var copy = new List<Pickup>(all);
+        foreach (var p in copy) if (p != null) Destroy(p.gameObject);
+        all.Clear();
+    }
 
     void Start()
     {
@@ -32,7 +50,7 @@ public class Pickup : MonoBehaviour
     void Update()
     {
         var gm = GameManager.Instance;
-        if (gm == null || gm.State != GameState.Playing) return;
+        if (gm == null || gm.State != GameState.Playing || gm.Player == null) return;
 
         Transform p = gm.Player.transform;
         float dist = Vector2.Distance(transform.position, p.position);
@@ -45,17 +63,35 @@ public class Pickup : MonoBehaviour
 
     void Collect()
     {
-        if (type == PickupType.Xp)
+        if (GameManager.Instance != null)
         {
-            GameManager.Instance.AddXp(amount);
-            GameSfx.Play(xpPickupClip, xpVolume, pitchJitter, minInterval);
+            if (type == PickupType.Xp) GameManager.Instance.AddXp(amount);
+            else GameManager.Instance.AddCoins(amount);
         }
-        else
-        {
-            GameManager.Instance.AddCoins(amount);
-            GameSfx.Play(coinPickupClip, coinVolume, pitchJitter, minInterval);
-        }
-
         Destroy(gameObject);
     }
-}
+
+    void EnforceTypeLimit()
+    {
+        int cap = type == PickupType.Xp ? maxXpPickups : maxCoinPickups;
+        if (cap <= 0) return;
+
+        Pickup oldestSameType = null;
+        int count = 0;
+
+        for (int i = 0; i < all.Count; i++)
+        {
+            Pickup item = all[i];
+            if (item == null || item == this || item.type != type) continue;
+            count++;
+            if (oldestSameType == null) oldestSameType = item;
+        }
+
+        if (count >= cap && oldestSameType != null)
+        {
+            oldestSameType.amount += amount;
+            amount = 0;
+            Destroy(gameObject);
+        }
+    }
+}   

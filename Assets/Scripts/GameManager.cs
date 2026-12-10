@@ -51,7 +51,7 @@ public class GameManager : MonoBehaviour
 
     [Header("Run")]
     [SerializeField] float runDurationSeconds = 300f; // 5 min
-    [Tooltip("Nivel a jugar cuando NO hay sesion iniciada (pruebas)")]
+    [Tooltip("Run con la que EMPIEZA cada partida nueva (normalmente 1)")]
     [SerializeField] int runNumber = 1;
     [Tooltip("SOLO EN EL EDITOR, para pruebas: fuerza el nivel (1, 2, 3...). 0 = usar el progreso real del jugador")]
     [SerializeField] int forceRunNumber = 0;
@@ -67,7 +67,15 @@ public class GameManager : MonoBehaviour
     public float Elapsed { get; private set; }
     public float Remaining => Mathf.Max(0f, runDurationSeconds - Elapsed);
     public float NormalizedTime => Mathf.Clamp01(Elapsed / runDurationSeconds);
-    public float ElapsedMinutes => Elapsed / 60f;
+    public float ElapsedMinutes => Elapsed / 60f;   // minutos de la run actual (los jefes usan esto)
+
+    // Tiempo acumulado de TODA la partida (suma de las runs anteriores + la actual).
+    // La dificultad y la aparicion de tipos de enemigo usan este tiempo para no reiniciarse.
+    float previousRunsSeconds;
+    public float TotalElapsed => previousRunsSeconds + Elapsed;
+    public float TotalMinutes => TotalElapsed / 60f;
+    /// <summary>Avance medido en runs: 0 a 1 = run 1, 1 a 2 = run 2, etc.</summary>
+    public float RunProgress => TotalElapsed / Mathf.Max(1f, runDurationSeconds);
     public int Xp { get; private set; }
     public int XpToNext { get; private set; }
     public int CoinBalance { get; private set; }
@@ -78,6 +86,7 @@ public class GameManager : MonoBehaviour
     public event Action<int> OnLevelUp;          // abre el menu de mejoras
     public event Action<RunStats> OnRunFinished;
     public event Action<RunStats> OnGameOver;
+    public event Action<int> OnRunStarted;       // al pasar a la siguiente run (sin recargar la escena)
 
     void Awake()
     {
@@ -90,7 +99,8 @@ public class GameManager : MonoBehaviour
 
     int ResolveRunNumber()
     {
-        int run = PlayerSession.IsLoggedIn ? PlayerSession.RunActual : runNumber;
+        // Toda partida nueva empieza en la run indicada aqui (1). El progreso guardado en el servidor se ignora.
+        int run = runNumber;
 #if UNITY_EDITOR
         if (forceRunNumber > 0) run = forceRunNumber;
 #endif
@@ -169,6 +179,29 @@ public class GameManager : MonoBehaviour
         if (State != GameState.Playing && State != GameState.Paused) return;
         State = paused ? GameState.Paused : GameState.Playing;
         Time.timeScale = paused ? 0f : 1f;
+    }
+
+    /// <summary>
+    /// Pasa a la siguiente run SIN recargar la escena: mismo personaje, armas, mejoras, nivel, XP,
+    /// runas, puntos y vida. Reinicia el tiempo de la run y limpia lo que quedo en pantalla.
+    /// La dificultad NO se reinicia: sigue subiendo desde donde iba.
+    /// </summary>
+    public void StartNextRun()
+    {
+        if (State != GameState.Finished) return;
+
+        previousRunsSeconds += runDurationSeconds;
+        Elapsed = 0f;
+        RunNumber++;
+        Stats.runNumber = RunNumber;
+        Stats.survived = false;
+        Stats.durationSeconds = 0f;
+
+        RunCleanup.ClearAll();
+
+        State = GameState.Playing;
+        Time.timeScale = 1f;
+        OnRunStarted?.Invoke(RunNumber);
     }
 
     void FinishRun()

@@ -18,7 +18,7 @@ MonoBehaviour:
   kind: 2
   tint: {r: 0, g: 0.24662578, b: 1, a: 1}
   visualPrefab: {fileID: 4098234600034869031, guid: 23ae0dc7036e2e6c7abeb4b65b93be5c, type: 3}
-  damage: 5
+  damage: 30
   cooldown: 1
   range: 5
   count: 2
@@ -26,8 +26,8 @@ MonoBehaviour:
   hitRadius: 1
   pierce: 24
   knockback: 6
-  price: 24
-  upgradeBaseCost: 8
+  price: 45
+  upgradeBaseCost: 30
   damageStep: 0.25
   speedStep: 0.12
   rangeStep: 0.15

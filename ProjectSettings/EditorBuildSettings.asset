@@ -17,5 +17,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/RankingMenu.unity
     guid: ab540b821be7e780caf12de8fceeef3a
+  - enabled: 1
+    path: Assets/Scenes/AnimacionIntro.unity
+    guid: c5081154b514e6207825308371d3db3f
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

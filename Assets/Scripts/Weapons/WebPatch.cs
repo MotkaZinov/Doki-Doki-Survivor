@@ -17,6 +17,14 @@ public class WebPatch : MonoBehaviour
     Color baseColor;
     float age;
 
+    /// <summary>Borra todas las telaranas que quedaron pegadas al suelo.</summary>
+    public static void ClearAll()
+    {
+        var copy = new List<WebPatch>(active);
+        foreach (var p in copy) if (p != null) Destroy(p.gameObject);
+        active.Clear();
+    }
+
     public static WebPatch Spawn(Vector2 pos, WebSettings cfg)
     {
         // Limite de telaranas: las mas viejas desaparecen

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>Ajustes de la telarana. Se editan en el Inspector del jefe (WebBossController).</summary>
@@ -49,8 +50,21 @@ public class WebProjectile : MonoBehaviour
     const float MaxLife = 6f;
 
     WebSettings cfg;
+    static readonly List<WebProjectile> active = new List<WebProjectile>();
+
     Vector2 dir;
     float totalDistance, traveled, age;
+
+    void Awake() => active.Add(this);
+    void OnDestroy() => active.Remove(this);
+
+    /// <summary>Borra todas las telaranas que van volando.</summary>
+    public static void ClearAll()
+    {
+        var copy = new List<WebProjectile>(active);
+        foreach (var p in copy) if (p != null) Destroy(p.gameObject);
+        active.Clear();
+    }
 
     public static WebProjectile Spawn(Vector2 from, Vector2 targetPoint, WebSettings cfg)
     {

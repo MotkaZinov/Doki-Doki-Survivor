@@ -13,6 +13,12 @@ public class BossSpawn
     [HideInInspector] public bool spawned;
 }
 
+/// <summary>
+/// Spawner estilo Vampire Survivors: aparecen en un anillo fuera de camara,
+/// con tasa y stats segun Difficulty. Usa object pooling.
+/// Los JEFES salen segun el nivel que se esta jugando (asset RunPlan).
+/// Si no existe el RunPlan, usa la lista manual 'Bosses' de abajo.
+/// </summary>
 public class EnemySpawner : MonoBehaviour
 {
     [SerializeField] Difficulty difficulty;
@@ -20,20 +26,21 @@ public class EnemySpawner : MonoBehaviour
     [SerializeField] Camera cam;
     [SerializeField] float spawnPadding = 2f;
 
-    [Header("Jefes")]
+    [Header("Jefes (modo manual: solo se usa si NO hay RunPlan)")]
     [SerializeField] List<BossSpawn> bosses = new List<BossSpawn>();
 
     /// <summary>Se lanza cuando aparece un jefe (por si quieres mostrar un aviso).</summary>
     public event Action<EnemyData> OnBossSpawned;
 
     readonly Dictionary<EnemyData, ObjectPool<EnemyController>> pools = new Dictionary<EnemyData, ObjectPool<EnemyController>>();
+    readonly List<BossSpawn> activeBosses = new List<BossSpawn>();
+    readonly HashSet<EnemyController> activeEnemies = new HashSet<EnemyController>();
     int activeCount;
     float accumulator;
 
     void Awake()
     {
         if (cam == null) cam = Camera.main;
-        foreach (var b in bosses) b.spawned = false;
     }
 
     void Start()
@@ -49,7 +56,51 @@ public class EnemySpawner : MonoBehaviour
         {
             Debug.LogError("EnemySpawner desactivado. " + problem, this);
             enabled = false;
+            return;
         }
+
+        BuildBossList();
+        GameManager.Instance.OnRunStarted += OnNewRun;
+    }
+
+    // Al empezar la siguiente run (sin recargar la escena): limpiar enemigos y reprogramar los jefes
+    void OnNewRun(int run)
+    {
+        ClearAllEnemies();
+        BuildBossList();
+        accumulator = 0f;
+    }
+
+    void ClearAllEnemies()
+    {
+        var list = new List<EnemyController>(activeEnemies);
+        foreach (var e in list) if (e != null) e.Despawn();
+    }
+
+    void OnDestroy()
+    {
+        if (GameManager.Instance != null) GameManager.Instance.OnRunStarted -= OnNewRun;
+    }
+
+    // Copia los jefes del nivel actual a una lista de trabajo (para no modificar el asset RunPlan)
+    void BuildBossList()
+    {
+        activeBosses.Clear();
+        var gm = GameManager.Instance;
+        var plan = RunPlan.Instance;
+
+        IEnumerable<BossSpawn> source = bosses;
+        if (plan != null)
+        {
+            var def = plan.Get(gm.RunNumber);
+            source = def != null ? def.bosses : new List<BossSpawn>();
+        }
+
+        foreach (var b in source)
+            if (b != null && b.boss != null)
+                activeBosses.Add(new BossSpawn { boss = b.boss, spawnMinute = b.spawnMinute });
+
+        Debug.Log($"[Spawner] Nivel {gm.RunNumber}: {activeBosses.Count} jefe(s) programado(s).");
     }
 
     void Update()
@@ -69,9 +120,9 @@ public class EnemySpawner : MonoBehaviour
 
     void CheckBosses(float minute)
     {
-        foreach (var b in bosses)
+        foreach (var b in activeBosses)
         {
-            if (b.spawned || b.boss == null || minute < b.spawnMinute) continue;
+            if (b.spawned || minute < b.spawnMinute) continue;
             b.spawned = true;
             SpawnEnemy(b.boss);
             OnBossSpawned?.Invoke(b.boss);
@@ -102,7 +153,8 @@ public class EnemySpawner : MonoBehaviour
 
     EnemyData PickEnemy()
     {
-        float minute = GameManager.Instance.ElapsedMinutes;
+        // Tiempo de TODA la partida: los tipos de enemigo ya desbloqueados no desaparecen al cambiar de run
+        float minute = GameManager.Instance.TotalMinutes;
         float total = 0f;
         foreach (var d in enemyTypes)
             if (IsAvailable(d, minute)) total += d.spawnWeight;
@@ -147,33 +199,12 @@ public class EnemySpawner : MonoBehaviour
                 e.OnReleased = x => newPool.Release(x);
                 return e;
             },
-            actionOnGet: e =>
-            {
-                if (e == null) return;
-                e.gameObject.SetActive(true);
-                activeCount++;
-            },
-            actionOnRelease: e =>
-            {
-                if (e == null) return;
-                e.gameObject.SetActive(false);
-                activeCount = Mathf.Max(0, activeCount - 1);
-            },
-            actionOnDestroy: e =>
-            {
-                if (e != null && e.gameObject != null)
-                    Destroy(e.gameObject);
-            },
+            actionOnGet: e => { e.gameObject.SetActive(true); activeCount++; activeEnemies.Add(e); },
+            actionOnRelease: e => { e.gameObject.SetActive(false); activeCount--; activeEnemies.Remove(e); },
+            actionOnDestroy: e => Destroy(e.gameObject),
             collectionCheck: false, defaultCapacity: 50, maxSize: 500);
 
         pools[data] = newPool;
         return newPool;
-    }
-
-    void OnDestroy()
-    {
-        foreach (var pool in pools.Values)
-            pool.Clear();
-        pools.Clear();
     }
 }

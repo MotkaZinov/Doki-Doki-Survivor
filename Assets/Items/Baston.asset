@@ -18,7 +18,7 @@ MonoBehaviour:
   kind: 0
   tint: {r: 0.8978369, g: 0.034505136, b: 0.034505136, a: 1}
   visualPrefab: {fileID: 6523249975636972473, guid: 3bfe9bac0b3a11918a7a50a16e5dea23, type: 3}
-  damage: 3
+  damage: 7
   cooldown: 0.9
   range: 4
   count: 1
@@ -27,11 +27,11 @@ MonoBehaviour:
   pierce: 1
   knockback: 6
   price: 0
-  upgradeBaseCost: 8
+  upgradeBaseCost: 12
   damageStep: 1.2
   speedStep: 0.12
   rangeStep: 0.15
-  maxDamageLevel: 5
+  maxDamageLevel: 7
   maxSpeedLevel: 5
   maxRangeLevel: 4
-  maxCountLevel: 3
+  maxCountLevel: 6

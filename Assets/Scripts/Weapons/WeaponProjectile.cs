@@ -22,6 +22,18 @@ public class WeaponProjectile : MonoBehaviour
 
     readonly Dictionary<EnemyController, float> lastHit = new Dictionary<EnemyController, float>();
     static readonly List<EnemyController> tmp = new List<EnemyController>();
+    static readonly List<WeaponProjectile> active = new List<WeaponProjectile>();
+
+    void Awake() => active.Add(this);
+    void OnDestroy() => active.Remove(this);
+
+    /// <summary>Borra los proyectiles, boomerangs y hachas del jugador que van en el aire.</summary>
+    public static void ClearAll()
+    {
+        var copy = new List<WeaponProjectile>(active);
+        foreach (var p in copy) if (p != null) Destroy(p.gameObject);
+        active.Clear();
+    }
 
     public static WeaponProjectile Spawn(WeaponData data, Mode mode, Vector2 pos, Vector2 dir,
         float damage, float speed, float hitRadius, float maxDistance, int pierce,

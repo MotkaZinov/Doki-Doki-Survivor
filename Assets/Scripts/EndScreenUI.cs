@@ -97,11 +97,25 @@ public class EndScreenUI : MonoBehaviour
         restartButton.interactable = true;
     }
 
-    // Si gano: siguiente nivel (con cinematica si corresponde). Si murio: reintenta sin cinematica.
+    // Si gano -> "Siguiente nivel": se sigue en la MISMA escena con el mismo personaje (nueva run).
+    // Si murio -> "Reintentar": partida nueva desde la run 1.
+    // Si supero el ultimo nivel sin animacion final -> vuelve al menu.
     void NextOrRetry()
     {
-        if (finishedWithoutEnding) { GameFlow.Load(RunPlan.Instance.afterEndingScene); return; }
-        GameFlow.StartPlaying(skipIntro: !lastRunSurvived);
+        if (finishedWithoutEnding)
+        {
+            GameFlow.Load(RunPlan.Instance.afterEndingScene);
+            return;
+        }
+
+        if (lastRunSurvived)
+        {
+            panel.SetActive(false);
+            GameManager.Instance.StartNextRun();
+            return;
+        }
+
+        GameFlow.StartPlaying(skipIntro: true);
     }
 
     void SetStatus(string text)

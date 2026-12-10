@@ -22,12 +22,9 @@ public static class GameFlow
             return;
         }
 
-        int run = CurrentRun;
-        // Ya completo todo: animacion final. Si aun no hay una configurada, sigue al gameplay
-        // (GameManager vuelve a jugar el ultimo nivel por su cuenta).
-        if (plan.IsEnding(run) && !string.IsNullOrEmpty(plan.endingScene)) { Load(plan.endingScene); return; }
-
-        bool showIntro = !skipIntro && !string.IsNullOrEmpty(plan.introScene) && (plan.introEveryRun || run == 1);
+        // Siempre empieza una partida NUEVA desde la run 1: el progreso guardado en el servidor
+        // se ignora (solo se continua de una run a la siguiente DENTRO de la misma partida).
+        bool showIntro = !skipIntro && !string.IsNullOrEmpty(plan.introScene);
         Load(showIntro ? plan.introScene : plan.gameplayScene);
     }
 

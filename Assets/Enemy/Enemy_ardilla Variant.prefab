@@ -16,6 +16,10 @@ PrefabInstance:
       propertyPath: m_Controller
       value: 
       objectReference: {fileID: 9100000, guid: 9f563085fbc9a73fb80bc0d40e112423, type: 2}
+    - target: {fileID: 2172009197824284058, guid: 18fcebb22e03512a589d642667c67175, type: 3}
+      propertyPath: m_Radius
+      value: 0.6
+      objectReference: {fileID: 0}
     - target: {fileID: 2985202070327496975, guid: 18fcebb22e03512a589d642667c67175, type: 3}
       propertyPath: m_LocalPosition.x
       value: -27.29

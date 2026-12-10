@@ -14,20 +14,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
   enemyName: Momonga
   prefab: {fileID: 6751147070853985502, guid: 1a4762d8f99197ac4a264bdbc0d41fb7, type: 3}
-  maxHealth: 190
+  maxHealth: 3000
   moveSpeed: 2.5
-  contactDamage: 10
+  contactDamage: 35
   damageCooldown: 0.8
   knockbackResistance: 0
   hurtSound: {fileID: 8300000, guid: c03918633e1c078cebaeb9431ba7ba17, type: 3}
   deathSound: {fileID: 8300000, guid: b3b0bdc2a97bb40c5abecb3dfda39ba5, type: 3}
   sfxVolume: 0.6
-  scoreValue: 50
+  scoreValue: 100
   xpOrbPrefab: {fileID: 8053027225127122287, guid: 12358b8995dd7c02aa240ec7fa68b15a, type: 3}
-  xpAmount: 16
+  xpAmount: 100
   xpDropChance: 1
   coinPrefab: {fileID: 7190774421511888765, guid: 8ab23dba3fde79d22a7fcc3bb6d3775f, type: 3}
-  coinAmount: 20
+  coinAmount: 50
   coinDropChance: 1
   unlockMinute: 2
   lastMinute: -1

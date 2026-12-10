@@ -19,17 +19,17 @@ MonoBehaviour:
   contactDamage: 3
   damageCooldown: 0.8
   knockbackResistance: 0
-  hurtSound: {fileID: 8300000, guid: f2237c6ffb1df7f01afd6f66d3fed050, type: 3}
-  deathSound: {fileID: 8300000, guid: b3b0bdc2a97bb40c5abecb3dfda39ba5, type: 3}
+  hurtSound: {fileID: 8300000, guid: df5963d5a787d743a856a28ad2b2251e, type: 3}
+  deathSound: {fileID: 8300000, guid: 63f732f5ea5fe89ebaa0057a02e4f364, type: 3}
   sfxVolume: 0.6
   scoreValue: 1
   xpOrbPrefab: {fileID: 8053027225127122287, guid: 12358b8995dd7c02aa240ec7fa68b15a, type: 3}
   xpAmount: 1
-  xpDropChance: 0.75
+  xpDropChance: 0.541
   coinPrefab: {fileID: 7190774421511888765, guid: 8ab23dba3fde79d22a7fcc3bb6d3775f, type: 3}
-  coinAmount: 3
-  coinDropChance: 0.5
+  coinAmount: 1
+  coinDropChance: 0.534
   unlockMinute: 0
   lastMinute: -1
-  spawnWeight: 3
+  spawnWeight: 7
   scalesWithDifficulty: 1

@@ -167,6 +167,15 @@ public class EnemyController : MonoBehaviour, IDamageable
         p.amount = amount;
     }
 
+    /// <summary>Quita al enemigo sin dar recompensas ni puntos (al empezar una nueva run).</summary>
+    public void Despawn()
+    {
+        if (IsDead) return;
+        IsDead = true;
+        rb.linearVelocity = Vector2.zero;
+        Release();
+    }
+
     protected virtual void Release()
     {
         if (OnReleased != null) OnReleased(this);
